@@ -1,5 +1,11 @@
 import type { Product } from '@smart/product-data';
-import { Rating, Section, SpecList } from '@smart/ui';
+import {
+  DisclosureList,
+  Rating,
+  Section,
+  SpeakButton,
+  SpecList,
+} from '@smart/ui';
 import {
   AccessoriesBlock,
   OfferBlock,
@@ -37,6 +43,7 @@ export function SmartDescription({ product }: { product: Product }) {
           />
           <OfferBlock product={product} />
           <p>{product.catchline}</p>
+          <SpeakButton text={buildSpokenSummary(product)} />
         </div>
       </header>
       {product.profile === 'technical' ? (
@@ -68,8 +75,12 @@ function TechnicalLayout({ product }: { product: Product }) {
         <SpecList items={product.specs} />
       </Section>
       <SizeGuideBlock product={product} />
-      <Section id="features" title="Composants & conception">
-        <SpecList
+      <Section
+        id="features"
+        title="Composants & conception"
+        priority="secondary"
+      >
+        <DisclosureList
           items={product.features.filter((f) => !/taille/i.test(f.label))}
         />
       </Section>
@@ -82,4 +93,15 @@ function TechnicalLayout({ product }: { product: Product }) {
       )}
     </>
   );
+}
+
+/** Short text for the audio summary: name, price, then the 3 key points. */
+export function buildSpokenSummary(product: Product): string {
+  const points = product.benefits.slice(0, 3);
+  return [
+    `${product.name}.`,
+    `Prix : ${product.offer.price.toLocaleString('fr-FR')} euros.`,
+    `Note : ${product.rating.average.toFixed(1)} sur 5.`,
+    ...points.map((p) => `${p.label} : ${p.value}.`),
+  ].join(' ');
 }
