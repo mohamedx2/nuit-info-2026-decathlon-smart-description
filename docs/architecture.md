@@ -36,7 +36,8 @@ Two paths, same contract (`AdaptContentResponse` in `@smart/ai-content`):
    beginner = plain-language benefits + glossary of jargon (`findJargon`), expert = specs, weight, components,
    intermediate = a mix. `rankReviews(reviews, level)` sorts reviews (same-level authors, level keywords, useful critical
    reviews, helpfulness, recency) and explains why each one is promoted.
-2. **Claude** — `@smart/ai-server` `handleAdaptRequest()` calls `claude-opus-5-5` through the Anthropic SDK
+2. **LLM** — with `OPENROUTER_API_KEY`, `@smart/ai-server` calls OpenRouter's free router `openrouter/free`
+   (OpenAI-compatible API, JSON-schema response format, zod-validated). Otherwise, with `ANTHROPIC_API_KEY`, `@smart/ai-server` `handleAdaptRequest()` calls `claude-opus-5-5` through the Anthropic SDK
    (`beta.messages.parse` + zod structured output, `effort: low`, cached system prompt, server-side refusal fallback
    `fallbacks: default`). Product facts are sent as a compact text sheet; the user's free text is wrapped as data.
    Any failure (no `ANTHROPIC_API_KEY`, refusal, rate limit, network) returns the rules result instead, flagged `source: rules`.

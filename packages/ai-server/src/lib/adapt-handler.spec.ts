@@ -95,3 +95,60 @@ describe('handleAdaptRequest', () => {
     ).toMatchObject({ source: 'rules' });
   });
 });
+
+describe('OpenRouter provider', () => {
+  const okResponse = (content: string) =>
+    vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        model: 'some/free-model',
+        choices: [{ message: { content } }],
+      }),
+    });
+
+  it('picks OpenRouter when OPENROUTER_API_KEY is set', async () => {
+    const { resolveProvider } = await import('./adapt-handler.ts');
+    expect(
+      resolveProvider({ OPENROUTER_API_KEY: 'x', ANTHROPIC_API_KEY: 'y' }),
+    ).toBe('openrouter');
+    expect(resolveProvider({ ANTHROPIC_API_KEY: 'y' })).toBe('anthropic');
+    expect(resolveProvider({})).toBe('none');
+  });
+
+  it('sends the free router model with a JSON schema and returns LLM content', async () => {
+    const fetchImpl = okResponse(
+      '```json\n{"headline":"H","summary":"S","highlights":["a"],"advice":[]}\n```',
+    );
+    const res = await handleAdaptRequest(
+      { productId: GRAVEL_BIKE_ID, level: 'expert' },
+      { provider: 'openrouter', fetchImpl },
+    );
+    expect(res.body).toMatchObject({ source: 'llm', headline: 'H' });
+    const body = JSON.parse(
+      (fetchImpl.mock.calls[0][1] as { body: string }).body,
+    );
+    expect(body.model).toBe('openrouter/free');
+    expect(body.response_format.type).toBe('json_schema');
+  });
+
+  it('falls back to rules on off-schema answers or HTTP errors', async () => {
+    const bad = okResponse('{"oops":true}');
+    expect(
+      (
+        await handleAdaptRequest(
+          { productId: GRAVEL_BIKE_ID, level: 'expert' },
+          { provider: 'openrouter', fetchImpl: bad },
+        )
+      ).body,
+    ).toMatchObject({ source: 'rules' });
+    const failing = vi.fn().mockResolvedValue({ ok: false, status: 429 });
+    expect(
+      (
+        await handleAdaptRequest(
+          { productId: GRAVEL_BIKE_ID, level: 'expert' },
+          { provider: 'openrouter', fetchImpl: failing },
+        )
+      ).body,
+    ).toMatchObject({ source: 'rules' });
+  });
+});

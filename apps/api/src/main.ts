@@ -4,6 +4,13 @@ import express from 'express';
 import { PRODUCTS, getProductById } from '@smart/product-data';
 import { handleAdaptRequest } from '@smart/ai-server';
 
+// Load the repo-root .env (OPENROUTER_API_KEY, …) when present; real env vars win.
+try {
+  process.loadEnvFile(new URL('../../../.env', import.meta.url));
+} catch {
+  /* no .env file: rely on the environment */
+}
+
 const host = process.env.HOST ?? 'localhost';
 const port = process.env.PORT ? Number(process.env.PORT) : 3333;
 
