@@ -9,12 +9,12 @@ same fixed template.
 
 ## Levels (track progress here)
 
-| Level                               | Goal                                                                                                                        | Where                                        | Status                  |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ----------------------- |
-| 1 — Variable geometry               | Layout adapts: socks (packs, durability) vs bike (geometry, components, workshop availability)                              | `feature-smart-description`, `detectProfile` | 🟡 skeleton (2 layouts) |
-| 2 — UX creativity & sport ecosystem | Smart size guide, contextual accessories, second life / repairability, in-the-field staging                                 | `feature-smart-description`, `ui`            | ⬜                      |
-| 3 — Augmented accessibility (bonus) | Keyboard, contrast, semantics + adaptive modes: clean reading / anti-cognitive-overload, audio summary, typography controls | `ui`, `apps/web`                             | 🟡 base a11y            |
-| 4 — AI personalisation (bonus)      | Real-time content by user level (beginner ↔ expert), smart review sorting — beyond a chatbot                                | `apps/api`, `ai-content`                     | 🟡 contract + fallback  |
+| Level                               | Goal                                                                                                                        | Where                                             | Status                                          |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------- |
+| 1 — Variable geometry               | Layout adapts: socks (packs, durability) vs bike (geometry, components, workshop availability)                              | `feature-smart-description`, `detectProfile`      | 🟡 skeleton (2 layouts)                         |
+| 2 — UX creativity & sport ecosystem | Smart size guide, contextual accessories, second life / repairability, in-the-field staging                                 | `feature-smart-description`, `ui`, `product-data` | 🟡 size guide, accessories, second life, offers |
+| 3 — Augmented accessibility (bonus) | Keyboard, contrast, semantics + adaptive modes: clean reading / anti-cognitive-overload, audio summary, typography controls | `ui`, `apps/web`                                  | 🟡 base a11y                                    |
+| 4 — AI personalisation (bonus)      | Real-time content by user level (beginner ↔ expert), smart review sorting — beyond a chatbot                                | `apps/api`, `ai-content`                          | 🟡 contract + fallback                          |
 
 ## Deliverables (due early morning)
 

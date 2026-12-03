@@ -7,10 +7,70 @@
   --accent: #3643ba;
 }
 .page[data-profile='everyday'] {
-  --accent: #7afd52;
+  --accent: #1f7a3a;
+}
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+.hero img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
 }
 .brand {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--accent);
+}
+.offer {
+  margin-block: 0.5rem;
+}
+.price {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0;
+}
+.price del {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #595959;
+}
+.badge {
+  font-size: 0.9rem;
+  background: #b00020;
+  color: #fff;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.25rem;
+}
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+.sizes li {
+  border: 1px solid #bdbdbd;
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.5rem;
+}
+.sizes li[data-recommended] {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+.cards li {
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
 }

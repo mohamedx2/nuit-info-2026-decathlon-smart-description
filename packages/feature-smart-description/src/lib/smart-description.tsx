@@ -1,5 +1,11 @@
 import type { Product } from '@smart/product-data';
 import { Rating, Section, SpecList } from '@smart/ui';
+import {
+  AccessoriesBlock,
+  OfferBlock,
+  SecondLifeBlock,
+  SizeGuideBlock,
+} from './blocks';
 import styles from './smart-description.module.css';
 
 /**
@@ -13,11 +19,25 @@ export function SmartDescription({ product }: { product: Product }) {
       data-profile={product.profile}
       aria-labelledby="product-title"
     >
-      <header>
-        <p className={styles.brand}>{product.brand}</p>
-        <h1 id="product-title">{product.name}</h1>
-        <Rating average={product.rating.average} count={product.rating.count} />
-        <p>{product.catchline}</p>
+      <header className={styles.hero}>
+        {product.images[0] && (
+          <img
+            src={product.images[0]}
+            alt={product.name}
+            width={320}
+            height={320}
+          />
+        )}
+        <div>
+          <p className={styles.brand}>{product.brand}</p>
+          <h1 id="product-title">{product.name}</h1>
+          <Rating
+            average={product.rating.average}
+            count={product.rating.count}
+          />
+          <OfferBlock product={product} />
+          <p>{product.catchline}</p>
+        </div>
       </header>
       {product.profile === 'technical' ? (
         <TechnicalLayout product={product} />
@@ -34,9 +54,9 @@ function EverydayLayout({ product }: { product: Product }) {
       <Section id="benefits" title="Pourquoi vous allez l'aimer">
         <SpecList items={product.benefits} />
       </Section>
-      <Section id="care" title="Entretien">
-        <p>{product.care}</p>
-      </Section>
+      <SizeGuideBlock product={product} />
+      <AccessoriesBlock product={product} />
+      <SecondLifeBlock product={product} />
     </>
   );
 }
@@ -47,9 +67,14 @@ function TechnicalLayout({ product }: { product: Product }) {
       <Section id="specs" title="Fiche technique">
         <SpecList items={product.specs} />
       </Section>
+      <SizeGuideBlock product={product} />
       <Section id="features" title="Composants & conception">
-        <SpecList items={product.features} />
+        <SpecList
+          items={product.features.filter((f) => !/taille/i.test(f.label))}
+        />
       </Section>
+      <AccessoriesBlock product={product} />
+      <SecondLifeBlock product={product} />
       {product.usageRestriction && (
         <Section id="safety" title="Sécurité">
           <p>{product.usageRestriction}</p>
