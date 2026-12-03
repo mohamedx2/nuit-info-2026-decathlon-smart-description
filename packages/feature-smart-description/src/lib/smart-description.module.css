@@ -1,0 +1,16 @@
+.page {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+}
+.page[data-profile='technical'] {
+  --accent: #3643ba;
+}
+.page[data-profile='everyday'] {
+  --accent: #7afd52;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

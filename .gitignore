@@ -53,3 +53,8 @@ test-output
 .nx/self-healing
 .nx/migrate-runs
 .vitest
+
+# env
+.env
+.env.*
+!.env.example

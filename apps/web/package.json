@@ -1,0 +1,16 @@
+{
+  "name": "@smart/web",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "tags": [
+      "scope:web",
+      "type:app"
+    ]
+  },
+  "dependencies": {
+    "@smart/product-data": "workspace:*",
+    "@smart/feature-smart-description": "workspace:*",
+    "@smart/ai-content": "workspace:*"
+  }
+}

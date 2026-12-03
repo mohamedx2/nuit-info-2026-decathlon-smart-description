@@ -167,89 +167,44 @@ importers:
 
   apps/api:
     dependencies:
-      '@org/api-products':
+      '@smart/ai-content':
         specifier: workspace:*
-        version: link:../../packages/api/products
-      '@org/models':
+        version: link:../../packages/ai-content
+      '@smart/product-data':
         specifier: workspace:*
-        version: link:../../packages/shared/models
+        version: link:../../packages/product-data
       express:
         specifier: ^4.21.2
         version: 4.22.3
 
-  apps/shop:
-    devDependencies:
-      '@org/models':
-        specifier: workspace:*
-        version: link:../../packages/shared/models
-      '@org/shop-data':
-        specifier: workspace:*
-        version: link:../../packages/shop/data
-      '@org/shop-feature-product-detail':
-        specifier: workspace:*
-        version: link:../../packages/shop/feature-product-detail
-      '@org/shop-feature-products':
-        specifier: workspace:*
-        version: link:../../packages/shop/feature-products
-      '@org/shop-shared-ui':
-        specifier: workspace:*
-        version: link:../../packages/shop/shared-ui
-
-  apps/shop-e2e: {}
-
-  packages/api/products:
+  apps/web:
     dependencies:
-      tslib:
-        specifier: ^2.3.0
-        version: 2.9.1
-    devDependencies:
-      '@org/models':
+      '@smart/ai-content':
         specifier: workspace:*
-        version: link:../../shared/models
+        version: link:../../packages/ai-content
+      '@smart/feature-smart-description':
+        specifier: workspace:*
+        version: link:../../packages/feature-smart-description
+      '@smart/product-data':
+        specifier: workspace:*
+        version: link:../../packages/product-data
 
-  packages/shared/models: {}
+  apps/web-e2e: {}
 
-  packages/shared/test-utils:
-    devDependencies:
-      '@org/models':
-        specifier: workspace:*
-        version: link:../models
+  packages/ai-content: {}
 
-  packages/shop/data:
-    devDependencies:
-      '@org/models':
+  packages/feature-smart-description:
+    dependencies:
+      '@smart/product-data':
         specifier: workspace:*
-        version: link:../../shared/models
+        version: link:../product-data
+      '@smart/ui':
+        specifier: workspace:*
+        version: link:../ui
 
-  packages/shop/feature-product-detail:
-    devDependencies:
-      '@org/shop-data':
-        specifier: workspace:*
-        version: link:../data
-      '@org/shop-shared-ui':
-        specifier: workspace:*
-        version: link:../shared-ui
+  packages/product-data: {}
 
-  packages/shop/feature-products:
-    devDependencies:
-      '@org/models':
-        specifier: workspace:*
-        version: link:../../shared/models
-      '@org/shop-data':
-        specifier: workspace:*
-        version: link:../data
-      '@org/shop-shared-ui':
-        specifier: workspace:*
-        version: link:../shared-ui
-
-  packages/shop/shared-ui:
-    devDependencies:
-      '@org/models':
-        specifier: workspace:*
-        version: link:../../shared/models
-      '@org/shared-test-utils':
-        specifier: workspace:*
-        version: link:../../shared/test-utils
+  packages/ui: {}
 
 packages:
   '@adobe/css-tools@4.5.0':

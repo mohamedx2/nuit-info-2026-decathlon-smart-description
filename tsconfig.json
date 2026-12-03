@@ -7,31 +7,22 @@
       "path": "./apps/api"
     },
     {
-      "path": "./apps/shop-e2e"
+      "path": "./apps/web-e2e"
     },
     {
-      "path": "./apps/shop"
+      "path": "./apps/web"
     },
     {
-      "path": "./packages/api/products"
+      "path": "./packages/product-data"
     },
     {
-      "path": "./packages/shared/models"
+      "path": "./packages/ai-content"
     },
     {
-      "path": "./packages/shop/data"
+      "path": "./packages/ui"
     },
     {
-      "path": "./packages/shop/feature-product-detail"
-    },
-    {
-      "path": "./packages/shop/feature-products"
-    },
-    {
-      "path": "./packages/shop/shared-ui"
-    },
-    {
-      "path": "./packages/shared/test-utils"
+      "path": "./packages/feature-smart-description"
     }
   ]
 }

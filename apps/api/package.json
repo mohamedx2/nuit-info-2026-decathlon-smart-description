@@ -1,5 +1,5 @@
 {
-  "name": "@org/api",
+  "name": "@smart/api",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -80,12 +80,13 @@
       }
     },
     "tags": [
-      "scope:api"
+      "scope:api",
+      "type:app"
     ]
   },
   "dependencies": {
     "express": "^4.21.2",
-    "@org/api-products": "workspace:*",
-    "@org/models": "workspace:*"
+    "@smart/product-data": "workspace:*",
+    "@smart/ai-content": "workspace:*"
   }
 }

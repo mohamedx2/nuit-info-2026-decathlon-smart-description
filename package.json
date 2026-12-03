@@ -1,8 +1,22 @@
 {
-  "name": "@org/source",
+  "name": "@smart/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "dev": "nx run-many -t serve -p @smart/web @smart/api",
+    "dev:web": "nx serve @smart/web",
+    "dev:api": "nx serve @smart/api",
+    "build": "nx run-many -t build",
+    "test": "nx run-many -t test",
+    "lint": "nx run-many -t lint",
+    "typecheck": "nx run-many -t typecheck",
+    "e2e": "nx e2e @smart/web-e2e",
+    "format": "nx format:write",
+    "format:check": "nx format:check",
+    "check": "nx run-many -t lint test typecheck build",
+    "affected": "nx affected -t lint test typecheck build",
+    "graph": "nx graph"
+  },
   "private": true,
   "dependencies": {
     "express": "^4.21.2",
@@ -60,5 +74,8 @@
     "vite": "^8.0.0",
     "vitest": "^5.1.0"
   },
-  "packageManager": "pnpm@10.33.0"
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=24"
+  }
 }

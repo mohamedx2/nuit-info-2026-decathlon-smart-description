@@ -1,0 +1,34 @@
+:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color: #101010;
+  background: #fff;
+  line-height: 1.5;
+}
+body {
+  margin: 0;
+}
+nav {
+  padding: 1rem 1.5rem;
+  background: #3643ba;
+  color: #fff;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: #fff;
+  padding: 0.5rem;
+  z-index: 10;
+}
+:focus-visible {
+  outline: 3px solid #ffbf00;
+  outline-offset: 2px;
+}
