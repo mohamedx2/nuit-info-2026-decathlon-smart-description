@@ -46,8 +46,11 @@ Plus de détails : [docs/architecture.md](docs/architecture.md) · [docs/contrib
 
 ### Usage de l'IA
 
-<!-- À compléter : fournisseur/modèle, ce que l'IA transforme, garde-fous, et l'usage d'assistants de code pendant la nuit. -->
+- **Contrat agnostique** (`@smart/ai-content`) : génération de prompts structurés (`buildSystemPrompt`, `buildUserPrompt`) et adaptation JSON selon 3 niveaux (`beginner`, `intermediate`, `expert`) + contexte libre.
+- **Proxy serveur** (`apps/api`, `POST /api/ai/adapt`) : appel LLM côté serveur via `LLM_API_KEY` / `LLM_MODEL` (jamais exposé au navigateur), avec timeout et repli déterministe automatique (`adaptProductDeterministically`) lorsque la clé est absente ou en hébergement statique.
+- **Personnalisation UX** : tri/filtrage des avis par niveau de pratique, résumé audio (`speechSynthesis` en `fr-FR`) et mode lecture épurée.
 
 ### Difficultés rencontrées
 
-<!-- À compléter pendant la nuit. -->
+- **Exécution hybride statique + API** : garantir une fiche produit 100 % fonctionnelle sur GitHub Pages (sans backend) tout en exploitant le proxy Express dès qu'il est disponible.
+- **Accessibilité & lecture épurée** : concilier la richesse d'une fiche technique (calculateur de taille, accordéons composants, écosystème) avec un mode anti-surcharge cognitive et un contraste WCAG AA en modes clair/sombre.
