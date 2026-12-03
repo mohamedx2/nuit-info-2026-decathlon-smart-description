@@ -31,6 +31,7 @@ export async function callOpenRouter(
   options: OpenRouterCallOptions,
 ): Promise<{ content: AdaptedContent; model: string } | null> {
   const fetchImpl = options.fetchImpl ?? fetch;
+  const model = options.model?.trim() || OPENROUTER_DEFAULT_MODEL;
   const res = await fetchImpl(OPENROUTER_URL, {
     method: 'POST',
     signal: AbortSignal.timeout(options.timeoutMs ?? 25_000),
@@ -40,7 +41,7 @@ export async function callOpenRouter(
       'X-Title': 'Smart Description',
     },
     body: JSON.stringify({
-      model: options.model ?? OPENROUTER_DEFAULT_MODEL,
+      model,
       messages: [
         { role: 'system', content: options.system },
         { role: 'user', content: options.user },
@@ -68,7 +69,7 @@ export async function callOpenRouter(
     return parsed.success
       ? {
           content: parsed.data,
-          model: data.model ?? options.model ?? OPENROUTER_DEFAULT_MODEL,
+          model: data.model ?? model,
         }
       : null;
   } catch {

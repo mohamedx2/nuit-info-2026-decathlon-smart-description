@@ -107,7 +107,8 @@ export async function handleAdaptRequest(
   if (provider === 'none') return { status: 200, body: fallback };
 
   const user = buildUserPrompt(product, level, safeIntent);
-  const modelOverride = options.model ?? process.env['LLM_MODEL'];
+  const modelOverride =
+    (options.model ?? process.env['LLM_MODEL'])?.trim() || undefined;
   try {
     let content: AdaptedContent | null = null;
     if (provider === 'openrouter') {
