@@ -16,8 +16,11 @@
   "nx": {
     "tags": [
       "scope:shared",
-      "type:util"
+      "type:data"
     ]
   },
-  "dependencies": {}
+  "dependencies": {
+    "@smart/product-data": "workspace:*",
+    "zod": "^4.6.7"
+  }
 }

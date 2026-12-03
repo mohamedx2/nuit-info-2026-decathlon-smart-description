@@ -45,3 +45,41 @@ describe('SmartDescription', () => {
     ).toBeTruthy();
   });
 });
+
+describe('Personalisation', () => {
+  it('adapts content to the selected level without network', () => {
+    render(<SmartDescription product={bike} />);
+    fireEvent.click(screen.getByLabelText('Débutant'));
+    expect(
+      screen.getByRole('region', { name: 'Pour vous — Débutant' }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('button', { name: /Mots techniques expliqués/ }),
+    ).toBeTruthy();
+    expect(
+      screen.queryByRole('button', { name: /Personnaliser avec/ }),
+    ).toBeNull();
+  });
+
+  it('calls the AI endpoint and shows the LLM badge', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        productId: bike.id,
+        level: 'expert',
+        headline: 'Titre IA',
+        summary: 'Résumé',
+        highlights: [],
+        advice: [],
+        glossary: [],
+        source: 'llm',
+      }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<SmartDescription product={bike} aiEndpoint="/api/ai/adapt" />);
+    fireEvent.click(screen.getByRole('button', { name: /Personnaliser avec/ }));
+    expect(await screen.findByText('Titre IA')).toBeTruthy();
+    expect(screen.getByText('✨ Rédigé par IA')).toBeTruthy();
+    vi.unstubAllGlobals();
+  });
+});

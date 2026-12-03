@@ -2,10 +2,7 @@
 // @nx-target-name: serve
 import express from 'express';
 import { PRODUCTS, getProductById } from '@smart/product-data';
-import type {
-  AdaptContentRequest,
-  AdaptContentResponse,
-} from '@smart/ai-content';
+import { handleAdaptRequest } from '@smart/ai-server';
 
 const host = process.env.HOST ?? 'localhost';
 const port = process.env.PORT ? Number(process.env.PORT) : 3333;
@@ -27,25 +24,10 @@ app.get('/api/products/:id', (req, res) => {
   return res.json(product);
 });
 
-/**
- * Level 4 entry point. Today: deterministic fallback.
- * TODO: call the LLM provider here (key from process.env, never sent to the browser).
- */
-app.post('/api/ai/adapt', (req, res) => {
-  const body = req.body as AdaptContentRequest;
-  const product = getProductById(body.productId);
-  if (!product) return res.status(404).json({ error: 'Product not found' });
-  const response: AdaptContentResponse = {
-    productId: product.id,
-    level: body.level,
-    headline: product.name,
-    summary: body.level === 'expert' ? product.designedFor : product.catchline,
-    highlights: (body.level === 'expert' ? product.specs : product.benefits)
-      .slice(0, 5)
-      .map((s) => `${s.label} : ${s.value}`),
-    source: 'fallback',
-  };
-  return res.json(response);
+/** Level 4: personalised content (Claude when ANTHROPIC_API_KEY is set, rules engine otherwise). */
+app.post('/api/ai/adapt', async (req, res) => {
+  const result = await handleAdaptRequest(req.body, { log: console.warn });
+  res.status(result.status).json(result.body);
 });
 
 app.listen(port, host, () => {

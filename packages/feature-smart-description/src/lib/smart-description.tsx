@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import type { ExpertiseLevel } from '@smart/ai-content';
 import type { Product } from '@smart/product-data';
 import {
   DisclosureList,
@@ -12,13 +14,30 @@ import {
   SecondLifeBlock,
   SizeGuideBlock,
 } from './blocks';
+import {
+  LevelPicker,
+  PersonalizedBlock,
+  ReviewsBlock,
+} from './personalization';
 import styles from './smart-description.module.css';
+
+export interface SmartDescriptionProps {
+  product: Product;
+  /** POST endpoint for AI personalisation (e.g. "/api/ai/adapt"). Omit to disable the AI button. */
+  aiEndpoint?: string;
+}
 
 /**
  * Chameleon product page: same data contract, layout chosen by `product.profile`.
  * Add new profiles by adding a layout component and a case below.
  */
-export function SmartDescription({ product }: { product: Product }) {
+export function SmartDescription({
+  product,
+  aiEndpoint,
+}: SmartDescriptionProps) {
+  const [level, setLevel] = useState<ExpertiseLevel>(
+    product.profile === 'technical' ? 'intermediate' : 'beginner',
+  );
   return (
     <article
       className={styles.page}
@@ -46,11 +65,18 @@ export function SmartDescription({ product }: { product: Product }) {
           <SpeakButton text={buildSpokenSummary(product)} />
         </div>
       </header>
+      <LevelPicker level={level} onChange={setLevel} />
+      <PersonalizedBlock
+        product={product}
+        level={level}
+        aiEndpoint={aiEndpoint}
+      />
       {product.profile === 'technical' ? (
         <TechnicalLayout product={product} />
       ) : (
         <EverydayLayout product={product} />
       )}
+      <ReviewsBlock product={product} level={level} />
     </article>
   );
 }

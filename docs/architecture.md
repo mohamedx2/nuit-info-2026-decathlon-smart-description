@@ -30,9 +30,18 @@ Run `pnpm graph` for the live graph.
 
 ## AI (Level 4)
 
-`@smart/ai-content` defines `ExpertiseLevel`, `AdaptContentRequest/Response` and `buildSystemPrompt()`. `apps/api` implements the
-endpoint: today it returns a deterministic `source: "fallback"` response; plug the LLM call in `apps/api/src/main.ts`
-(key read from `process.env`, see `.env.example`). The UI must work identically when the response is a fallback.
+Two paths, same contract (`AdaptContentResponse` in `@smart/ai-content`):
+
+1. **Rules engine** — `adaptContent(product, level, intent)` runs in the browser, instantly, with no network:
+   beginner = plain-language benefits + glossary of jargon (`findJargon`), expert = specs, weight, components,
+   intermediate = a mix. `rankReviews(reviews, level)` sorts reviews (same-level authors, level keywords, useful critical
+   reviews, helpfulness, recency) and explains why each one is promoted.
+2. **Claude** — `@smart/ai-server` `handleAdaptRequest()` calls `claude-opus-5-5` through the Anthropic SDK
+   (`beta.messages.parse` + zod structured output, `effort: low`, cached system prompt, server-side refusal fallback
+   `fallbacks: default`). Product facts are sent as a compact text sheet; the user's free text is wrapped as data.
+   Any failure (no `ANTHROPIC_API_KEY`, refusal, rate limit, network) returns the rules result instead, flagged `source: rules`.
+
+Served by `apps/api` locally (`POST /api/ai/adapt`, proxied by Vite) and by a Vercel function in deployments.
 
 ## Why these choices
 

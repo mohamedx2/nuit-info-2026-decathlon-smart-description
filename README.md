@@ -46,7 +46,14 @@ Plus de détails : [docs/architecture.md](docs/architecture.md) · [docs/contrib
 
 ### Usage de l'IA
 
-<!-- À compléter : fournisseur/modèle, ce que l'IA transforme, garde-fous, et l'usage d'assistants de code pendant la nuit. -->
+- **Personnalisation par niveau** (débutant / régulier / expert) : un moteur de règles côté navigateur adapte instantanément
+  le discours (vulgarisation + glossaire du jargon pour un débutant, fiche chiffrée pour un expert) et **trie les avis**
+  selon le profil, en expliquant pourquoi chaque avis est mis en avant.
+- **« ✨ Personnaliser avec l'IA »** : l'utilisateur peut décrire son projet ; Claude (`claude-opus-5-5`, API Anthropic,
+  sortie structurée validée par zod) réécrit la fiche côté serveur, sans jamais inventer de caractéristique. Sans clé API ou
+  en cas d'erreur, on retombe sur le moteur de règles : la page fonctionne toujours.
+- Les avis affichés sont des **exemples rédigés pour la démo** (les données fournies ne contiennent que la note moyenne).
+- Développement assisté par Claude Code (structure du monorepo, composants, tests).
 
 ### Difficultés rencontrées
 
