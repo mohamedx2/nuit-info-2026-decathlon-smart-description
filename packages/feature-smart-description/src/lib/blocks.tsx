@@ -16,7 +16,7 @@ import {
 } from '@smart/ui';
 import styles from './smart-description.module.css';
 
-const eur = (n: number) =>
+export const eur = (n: number) =>
   n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 
 export function OfferBlock({ product }: { product: Product }) {

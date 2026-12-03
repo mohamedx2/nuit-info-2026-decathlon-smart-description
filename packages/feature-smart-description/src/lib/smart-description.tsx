@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { ExpertiseLevel } from '@smart/ai-content';
-import type { Product } from '@smart/product-data';
+import {
+  getReviews,
+  recommendAccessories,
+  type Product,
+  type ProductProfile,
+} from '@smart/product-data';
 import {
   DisclosureList,
   IconArrowRight,
-  IconCheck,
   IconShield,
   IconStore,
   IconWrench,
@@ -18,6 +22,7 @@ import {
   OfferBlock,
   SecondLifeBlock,
   SizeGuideBlock,
+  eur,
 } from './blocks';
 import { Gallery } from './gallery';
 import {
@@ -25,6 +30,7 @@ import {
   PersonalizedBlock,
   ReviewsBlock,
 } from './personalization';
+import { SectionNav, type NavItem } from './section-nav';
 import styles from './smart-description.module.css';
 
 export interface SmartDescriptionProps {
@@ -33,8 +39,20 @@ export interface SmartDescriptionProps {
   aiEndpoint?: string;
 }
 
+/** Visual theme per profile: the page literally changes skin with the product. */
+export function themeForProfile(
+  profile: ProductProfile,
+): 'performance' | 'everyday' {
+  return profile === 'technical' ? 'performance' : 'everyday';
+}
+
+const PROFILE_TAG: Record<ProductProfile, string> = {
+  technical: 'Équipement technique',
+  everyday: 'Essentiel du quotidien',
+};
+
 /**
- * Chameleon product page: same data contract, layout chosen by `product.profile`.
+ * Chameleon product page: same data contract, layout and theme chosen by `product.profile`.
  * Add new profiles by adding a layout component and a case below.
  */
 export function SmartDescription({
@@ -44,38 +62,39 @@ export function SmartDescription({
   const [level, setLevel] = useState<ExpertiseLevel>(
     product.profile === 'technical' ? 'intermediate' : 'beginner',
   );
+  const technical = product.profile === 'technical';
+  const navItems = useMemo(() => buildNav(product), [product]);
+  const sizeCta =
+    product.sizeGuide.kind === 'shoe-size'
+      ? 'Choisir ma taille'
+      : 'Trouver ma taille de cadre';
+
   return (
     <article
       className={styles.page}
       data-profile={product.profile}
+      data-theme={themeForProfile(product.profile)}
       aria-labelledby="product-title"
     >
       <header className={styles.hero}>
-        <Gallery images={product.images} name={product.name} />
-        <div className={styles.buyBox}>
-          <p className={styles.brand}>{product.brand}</p>
+        <div className={styles.heroMedia}>
+          <Gallery images={product.images} name={product.name} />
+        </div>
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>
+            <span className={styles.brand}>{product.brand}</span>
+            <span className={styles.tag}>{PROFILE_TAG[product.profile]}</span>
+          </p>
           <h1 id="product-title">{product.name}</h1>
           <Rating
             average={product.rating.average}
             count={product.rating.count}
           />
-          <OfferBlock product={product} />
           <p className={styles.catchline}>{product.catchline}</p>
-          <ul className={styles.keyPoints}>
-            {product.benefits.slice(0, 3).map((b) => (
-              <li key={b.label}>
-                <IconCheck className={styles.keyIcon} />
-                <span>
-                  <strong>{b.label}</strong> — {b.value}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <OfferBlock product={product} />
           <div className={styles.actions}>
             <a className="sd-btn sd-btn--cta" href="#size-guide">
-              {product.sizeGuide.kind === 'shoe-size'
-                ? 'Choisir ma taille'
-                : 'Trouver ma taille de cadre'}
+              {sizeCta}
               <IconArrowRight />
             </a>
             <SpeakButton text={buildSpokenSummary(product)} />
@@ -83,21 +102,114 @@ export function SmartDescription({
           <TrustRow product={product} />
         </div>
       </header>
-      <div className={styles.personal}>
-        <LevelPicker level={level} onChange={setLevel} />
-        <PersonalizedBlock
-          product={product}
-          level={level}
-          aiEndpoint={aiEndpoint}
-        />
+
+      <StatBento product={product} />
+      <SectionNav items={navItems} />
+
+      <div className={styles.flow}>
+        <div className={styles.personal}>
+          <LevelPicker level={level} onChange={setLevel} />
+          <PersonalizedBlock
+            product={product}
+            level={level}
+            aiEndpoint={aiEndpoint}
+          />
+        </div>
+        {technical ? (
+          <TechnicalLayout product={product} />
+        ) : (
+          <EverydayLayout product={product} />
+        )}
+        <ReviewsBlock product={product} level={level} />
       </div>
-      {product.profile === 'technical' ? (
-        <TechnicalLayout product={product} />
-      ) : (
-        <EverydayLayout product={product} />
-      )}
-      <ReviewsBlock product={product} level={level} />
+
+      <div className={styles.buyBar} aria-label="Achat rapide" role="region">
+        <p>
+          <strong>{eur(product.offer.price)}</strong>
+          <span>{product.name}</span>
+        </p>
+        <a className="sd-btn sd-btn--cta" href="#size-guide">
+          {sizeCta}
+        </a>
+      </div>
     </article>
+  );
+}
+
+function buildNav(product: Product): NavItem[] {
+  const technical = product.profile === 'technical';
+  const items: NavItem[] = [
+    { id: 'for-you', label: 'Pour vous' },
+    technical
+      ? { id: 'specs', label: 'Fiche technique' }
+      : { id: 'benefits', label: 'Points forts' },
+    { id: 'size-guide', label: 'Taille' },
+  ];
+  if (technical) {
+    items.push({ id: 'features', label: 'Conception', secondary: true });
+  }
+  if (recommendAccessories(product).length > 0) {
+    items.push({ id: 'accessories', label: 'Équipement', secondary: true });
+  }
+  items.push({ id: 'second-life', label: 'Seconde vie', secondary: true });
+  if (technical && product.usageRestriction) {
+    items.push({ id: 'safety', label: 'Sécurité' });
+  }
+  if (getReviews(product.id).length > 0) {
+    items.push({ id: 'reviews', label: 'Avis', secondary: true });
+  }
+  return items;
+}
+
+function StatBento({ product }: { product: Product }) {
+  const { rating, offer, secondLife, sizes } = product;
+  const stores = Math.max(0, ...sizes.map((s) => s.storesWithStock));
+  const stats = [
+    {
+      value: rating.average.toFixed(1),
+      unit: '/5',
+      label: `${rating.count.toLocaleString('fr-FR')} avis clients`,
+    },
+    offer.discountPercent
+      ? {
+          value: `-${offer.discountPercent}`,
+          unit: '%',
+          label: `soit ${eur((offer.previousPrice ?? offer.price) - offer.price)} économisés`,
+        }
+      : offer.packQuantity > 1
+        ? {
+            value: eur(offer.unitPrice),
+            unit: '',
+            label: `l'unité, en lot de ${offer.packQuantity}`,
+          }
+        : null,
+    {
+      value: String(secondLife.repairabilityScore),
+      unit: '/10',
+      label: 'indice de réparabilité',
+    },
+    {
+      value: String(secondLife.guaranteeYears),
+      unit: secondLife.guaranteeYears > 1 ? ' ans' : ' an',
+      label: 'de garantie',
+    },
+    stores > 0
+      ? { value: String(stores), unit: '', label: 'magasins avec du stock' }
+      : null,
+  ].filter((s) => s !== null);
+
+  return (
+    <ul className={styles.bento} aria-label="En chiffres">
+      {stats.slice(0, 4).map((s) => (
+        <li key={s.label}>
+          <span className={styles.statValue}>
+            {s.value}
+            <small>{s.unit}</small>
+          </span>
+          <span className={styles.statLabel}>{s.label}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 

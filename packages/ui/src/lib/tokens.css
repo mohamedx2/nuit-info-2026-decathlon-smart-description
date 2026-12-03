@@ -1,49 +1,54 @@
 /*
- * Design tokens (ui-ux-pro-max "Vibrant & Block-based" adapted for Decathlon):
- * Rubik headings / Nunito Sans body, semantic colours, 200–300 ms transitions.
- * Components use these variables, never raw hex. Accent is set per product profile.
- * Every text/background pair below meets WCAG AA (4.5:1).
+ * Design tokens. Components use these variables, never raw hex.
+ * Two themes make the chameleon visible:
+ *  - "everyday"    : bright, friendly (light surfaces, Decathlon blue, warm CTA)
+ *  - "performance" : dark, technical (deep navy, electric lime accent)
+ * Every text/background pair meets WCAG AA (4.5:1). High contrast overrides both.
  */
-:root {
-  --sd-font-heading: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+:root,
+[data-theme='everyday'] {
+  --sd-font-display: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
+  --sd-font-heading: 'Source Sans 3', system-ui, -apple-system, sans-serif;
   --sd-font-body:
-    'Nunito Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --sd-bg: #f4f6f8;
+  --sd-bg: #f3f5fa;
+  --sd-bg-glow: #dfe4ff;
   --sd-surface: #ffffff;
-  --sd-surface-muted: #eef2f5;
-  --sd-text: #0f1b2a;
-  --sd-text-muted: #475569;
-  --sd-border: #d5dde4;
+  --sd-surface-muted: #eceff6;
+  --sd-stage: #e9ecf4;
+  --sd-text: #0d1330;
+  --sd-text-muted: #4a5272;
+  --sd-border: #d4d9e8;
   --sd-brand: #3643ba;
   --sd-brand-contrast: #ffffff;
 
-  /* Profile accent (overridden by [data-profile]). */
-  --sd-accent: #047857;
-  --sd-accent-strong: #065f46;
+  --sd-accent: #3643ba;
+  --sd-accent-strong: #262f86;
   --sd-accent-contrast: #ffffff;
-  --sd-accent-soft: color-mix(in srgb, var(--sd-accent) 10%, var(--sd-surface));
+  --sd-accent-soft: #e6e8fb;
 
-  --sd-cta: #c2410c;
-  --sd-cta-strong: #9a3412;
-  --sd-cta-contrast: #ffffff;
+  --sd-cta: #ff6a13;
+  --sd-cta-strong: #e85a05;
+  --sd-cta-contrast: #120800;
+
   --sd-success: #047857;
-  --sd-danger: #b91c1c;
+  --sd-danger: #c81e1e;
   --sd-danger-contrast: #ffffff;
   --sd-warning-bg: #fde68a;
   --sd-warning-text: #713f12;
-  --sd-star: #b45309;
-  --sd-focus: #0f1b2a;
+  --sd-star: #c2570c;
+  --sd-focus: #0d1330;
   --sd-focus-on-dark: #ffbf00;
 
   --sd-radius-sm: 0.5rem;
-  --sd-radius: 0.875rem;
-  --sd-radius-lg: 1.25rem;
+  --sd-radius: 1rem;
+  --sd-radius-lg: 1.5rem;
   --sd-radius-pill: 999px;
   --sd-shadow-sm:
-    0 1px 2px rgb(15 27 42 / 0.06), 0 1px 3px rgb(15 27 42 / 0.08);
-  --sd-shadow: 0 4px 12px rgb(15 27 42 / 0.08), 0 1px 3px rgb(15 27 42 / 0.06);
-  --sd-shadow-lg: 0 16px 40px rgb(15 27 42 / 0.12);
+    0 1px 2px rgb(13 19 48 / 0.06), 0 1px 3px rgb(13 19 48 / 0.08);
+  --sd-shadow: 0 8px 24px rgb(13 19 48 / 0.08), 0 2px 6px rgb(13 19 48 / 0.05);
+  --sd-shadow-lg: 0 24px 60px rgb(13 19 48 / 0.16);
 
   --sd-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --sd-duration: 200ms;
@@ -51,10 +56,44 @@
   --sd-touch: 2.75rem; /* 44px minimum touch target */
 }
 
-html[data-high-contrast] {
+[data-theme='performance'] {
+  --sd-bg: #070b16;
+  --sd-bg-glow: #1a2350;
+  --sd-surface: #0f1528;
+  --sd-surface-muted: #161e38;
+  --sd-stage: #e6eaf3;
+  --sd-text: #f1f4fb;
+  --sd-text-muted: #a3adc8;
+  --sd-border: #26304f;
+  --sd-brand: #0f1528;
+
+  --sd-accent: #c6f432;
+  --sd-accent-strong: #d8ff5c;
+  --sd-accent-contrast: #0b1000;
+  --sd-accent-soft: #1d2a17;
+
+  --sd-cta: #c6f432;
+  --sd-cta-strong: #d8ff5c;
+  --sd-cta-contrast: #0b1000;
+
+  --sd-success: #c6f432;
+  --sd-danger: #ff5a5a;
+  --sd-danger-contrast: #1a0000;
+  --sd-star: #ffc53d;
+  --sd-focus: #c6f432;
+  --sd-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --sd-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  --sd-shadow-lg: 0 30px 80px rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+}
+
+html[data-high-contrast],
+html[data-high-contrast] [data-theme] {
   --sd-bg: #000000;
+  --sd-bg-glow: #000000;
   --sd-surface: #000000;
   --sd-surface-muted: #000000;
+  --sd-stage: #ffffff;
   --sd-text: #ffffff;
   --sd-text-muted: #ffffff;
   --sd-border: #ffffff;
@@ -78,6 +117,13 @@ html[data-high-contrast] {
   --sd-shadow-lg: none;
 }
 
+html[data-readable-font],
+html[data-readable-font] [data-theme] {
+  --sd-font-display: Verdana, Tahoma, sans-serif;
+  --sd-font-heading: Verdana, Tahoma, sans-serif;
+  --sd-font-body: Verdana, Tahoma, sans-serif;
+}
+
 /* Buttons shared by every package. */
 .sd-btn {
   display: inline-flex;
@@ -85,7 +131,7 @@ html[data-high-contrast] {
   justify-content: center;
   gap: 0.5rem;
   min-height: var(--sd-touch);
-  padding: 0.6rem 1.15rem;
+  padding: 0.65rem 1.25rem;
   border-radius: var(--sd-radius-pill);
   border: 2px solid transparent;
   font: inherit;
@@ -101,20 +147,26 @@ html[data-high-contrast] {
     box-shadow var(--sd-duration) var(--sd-ease);
 }
 .sd-btn:active {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.99);
 }
 .sd-btn:disabled {
   cursor: progress;
   opacity: 0.75;
 }
+.sd-btn svg {
+  transition: transform var(--sd-duration) var(--sd-ease);
+}
 .sd-btn--cta {
   background: var(--sd-cta);
   color: var(--sd-cta-contrast);
-  box-shadow: var(--sd-shadow-sm);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--sd-cta) 35%, transparent);
 }
 .sd-btn--cta:hover {
   background: var(--sd-cta-strong);
-  box-shadow: var(--sd-shadow);
+  transform: translateY(-1px);
+}
+.sd-btn--cta:hover svg {
+  transform: translateX(3px);
 }
 .sd-btn--accent {
   background: var(--sd-accent);
@@ -124,13 +176,13 @@ html[data-high-contrast] {
   background: var(--sd-accent-strong);
 }
 .sd-btn--ghost {
-  background: var(--sd-surface);
+  background: transparent;
   color: var(--sd-text);
   border-color: var(--sd-border);
 }
 .sd-btn--ghost:hover {
   border-color: var(--sd-accent);
-  color: var(--sd-accent-strong);
+  background: var(--sd-accent-soft);
 }
 .sd-btn[aria-pressed='true'] {
   border-color: var(--sd-accent);

@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { PRODUCTS } from '@smart/product-data';
-import { SmartDescription } from '@smart/feature-smart-description';
-import { A11yProvider, A11yToolbar } from '@smart/ui';
+import {
+  SmartDescription,
+  themeForProfile,
+} from '@smart/feature-smart-description';
+import { A11yProvider } from '@smart/ui';
+import { DisplayMenu } from './display-menu';
 
 const AI_ENDPOINT = `${import.meta.env.VITE_API_URL ?? ''}/api/ai/adapt`;
 
@@ -11,39 +15,43 @@ export function App() {
 
   return (
     <A11yProvider>
-      <a className="skip-link" href="#main">
-        Aller au contenu
-      </a>
-      <header className="app-bar">
-        <p className="app-brand">
-          <span className="app-logo" aria-hidden="true">
-            SD
-          </span>
-          Smart Description
-        </p>
-        <nav aria-label="Choix du produit" className="app-picker">
-          <label htmlFor="product-picker">Produit : </label>
-          <select
-            id="product-picker"
-            value={productId}
-            onChange={(e) => setProductId(e.target.value)}
-          >
-            {PRODUCTS.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
-        </nav>
-        <A11yToolbar />
-      </header>
-      <main id="main">
-        <SmartDescription
-          key={product.id}
-          product={product}
-          aiEndpoint={AI_ENDPOINT}
-        />
-      </main>
+      <div className="app" data-theme={themeForProfile(product.profile)}>
+        <a className="skip-link" href="#main">
+          Aller au contenu
+        </a>
+        <header className="app-bar">
+          <p className="app-brand">
+            <span className="app-logo" aria-hidden="true">
+              SD
+            </span>
+            <span>
+              Smart <span className="app-brand-accent">Description</span>
+            </span>
+          </p>
+          <nav aria-label="Choix du produit" className="app-picker">
+            <label htmlFor="product-picker">Produit : </label>
+            <select
+              id="product-picker"
+              value={productId}
+              onChange={(e) => setProductId(e.target.value)}
+            >
+              {PRODUCTS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </nav>
+          <DisplayMenu />
+        </header>
+        <main id="main">
+          <SmartDescription
+            key={product.id}
+            product={product}
+            aiEndpoint={AI_ENDPOINT}
+          />
+        </main>
+      </div>
     </A11yProvider>
   );
 }
