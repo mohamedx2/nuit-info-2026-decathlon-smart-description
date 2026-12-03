@@ -17,12 +17,28 @@ export interface RawFunctionality {
   functionalityValue: string;
 }
 
+export interface RawSku {
+  size?: string;
+  price?: number;
+  availableOnline?: boolean;
+}
+
 export interface RawModel {
   modelId: string;
   webLabel: string;
   composition?: string;
+  sparePartsUrl?: string;
+  skus?: RawSku[];
   colors: { colorLabel: string; colorHexa: string }[];
   medias?: { images?: { product?: { url: string }[] } };
+}
+
+export interface RawClimateImpact {
+  total: string;
+  production?: string;
+  transport?: string;
+  use?: string;
+  endOfLife?: string;
 }
 
 export interface RawDecathlonProduct {
@@ -41,7 +57,9 @@ export interface RawDecathlonProduct {
   storageAdv?: string;
   usageRestriction?: string;
   notice?: string;
-  climateImpactKgCO2e?: { total: string };
+  climateImpactKgCO2e?: RawClimateImpact;
+  careInstructions?: { id: string; name: string }[];
+  careSymbols?: { careSymbolId: string; careSymbolLabel: string }[];
   reviews: { notation: number; count: number };
   productBenefits: RawProductBenefit[];
   functionalities: RawFunctionality[];

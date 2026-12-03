@@ -16,4 +16,14 @@ describe('product-data', () => {
       bike?.specs.some((s) => s.value.toLowerCase() === 'non concerné'),
     ).toBe(false);
   });
+
+  it('extracts price, sizes, and composition from models', () => {
+    const socks = getProductById('300219');
+    const bike = getProductById('342976');
+    expect(socks?.price).toBe(3);
+    expect(socks?.sizes).toContain('39/42');
+    expect(socks?.composition).toContain('Coton');
+    expect(bike?.price).toBe(1149.99);
+    expect(bike?.sizes).toEqual(['XS', 'S', 'M', 'L', 'XL', 'XXL']);
+  });
 });

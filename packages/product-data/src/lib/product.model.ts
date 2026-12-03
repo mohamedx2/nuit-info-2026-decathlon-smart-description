@@ -10,6 +10,14 @@ export interface ProductSpec {
   value: string;
 }
 
+export interface ProductClimateBreakdown {
+  total: number;
+  production?: number;
+  transport?: number;
+  use?: number;
+  endOfLife?: number;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -19,6 +27,10 @@ export interface Product {
   catchline: string;
   designedFor: string;
   weight: string;
+  price?: number;
+  sizes: string[];
+  composition?: string;
+  sparePartsPath?: string;
   guaranteeYears: number;
   guaranteeDetails?: string;
   rating: { average: number; count: number };
@@ -30,9 +42,11 @@ export interface Product {
   colors: { label: string; hex: string }[];
   images: string[];
   care?: string;
+  careSteps?: string[];
   storage?: string;
   usageRestriction?: string;
   manualUrl?: string;
   labTests?: string;
   climateImpactKgCO2e?: number;
+  climateBreakdown?: ProductClimateBreakdown;
 }
