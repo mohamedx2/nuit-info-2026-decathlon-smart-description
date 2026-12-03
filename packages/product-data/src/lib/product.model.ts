@@ -10,12 +10,57 @@ export interface ProductSpec {
   value: string;
 }
 
-export interface ProductClimateBreakdown {
-  total: number;
-  production?: number;
-  transport?: number;
-  use?: number;
-  endOfLife?: number;
+export interface ProductOffer {
+  price: number;
+  previousPrice?: number;
+  /** Rounded percentage, e.g. 15 for -15 %. */
+  discountPercent?: number;
+  currency: string;
+  /** Items in one purchase unit (e.g. 3 for a pack of 3 pairs). */
+  packQuantity: number;
+  /** price / packQuantity, rounded to cents. */
+  unitPrice: number;
+}
+
+export interface ProductVariant {
+  modelId: string;
+  label: string;
+  color: { label: string; hex: string };
+  image?: string;
+}
+
+export interface ProductSize {
+  /** Size label as sold ("39/42", "M"…). */
+  label: string;
+  /** Finer labels this size covers (shoe sizes 39, 40, 41, 42…). */
+  covers: string[];
+  availableOnline: boolean;
+  /** Number of physical stores holding stock (workshop pickup / try-on). */
+  storesWithStock: number;
+}
+
+/** Height range (cm) for frame sizes, parsed from Decathlon's size advice. */
+export interface HeightRange {
+  size: string;
+  minCm: number;
+  maxCm: number;
+}
+
+export interface SizeGuide {
+  kind: 'shoe-size' | 'rider-height';
+  advice?: string;
+  heightRanges: HeightRange[];
+}
+
+export interface SecondLife {
+  guaranteeYears: number;
+  guaranteeDetails?: string;
+  sparePartsUrl?: string;
+  /** 0–10, derived from guarantee, spare parts & care info. */
+  repairabilityScore: number;
+  climateImpactKgCO2e?: number;
+  care?: string;
+  storage?: string;
 }
 
 export interface Product {
@@ -27,26 +72,20 @@ export interface Product {
   catchline: string;
   designedFor: string;
   weight: string;
-  price?: number;
-  sizes: string[];
-  composition?: string;
-  sparePartsPath?: string;
-  guaranteeYears: number;
-  guaranteeDetails?: string;
+  url?: string;
   rating: { average: number; count: number };
+  offer: ProductOffer;
+  variants: ProductVariant[];
+  sizes: ProductSize[];
+  sizeGuide: SizeGuide;
   benefits: ProductSpec[];
   features: ProductSpec[];
   specs: ProductSpec[];
   practiceLevels: string[];
   sports: string[];
-  colors: { label: string; hex: string }[];
   images: string[];
-  care?: string;
-  careSteps?: string[];
-  storage?: string;
+  secondLife: SecondLife;
   usageRestriction?: string;
   manualUrl?: string;
   labTests?: string;
-  climateImpactKgCO2e?: number;
-  climateBreakdown?: ProductClimateBreakdown;
 }

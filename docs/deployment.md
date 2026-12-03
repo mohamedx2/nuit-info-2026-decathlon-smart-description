@@ -1,5 +1,16 @@
 # Deployment
 
+## Previews & production (Vercel)
+
+The Vercel project `smart-description` is connected to this repo through `vercel.json`. Every PR gets a preview URL
+(posted by the Vercel bot on the PR), and `main` deploys to production.
+
+`tools/vercel/build.mjs` uses the Build Output API: the web app goes to `static/` and `POST /api/ai/adapt` is bundled
+with esbuild into a Node function. To enable the LLM, add `OPENROUTER_API_KEY` (free models via `openrouter/free`) or `ANTHROPIC_API_KEY` (and optionally
+`LLM_MODEL`) in the Vercel project settings → Environment Variables. OpenRouter wins when both are set. Without it the endpoint answers with the rules engine.
+
+Local check of the deployment output: `node tools/vercel/build.mjs` → `.vercel/output`.
+
 ## Web (GitHub Pages) — automatic
 
 `.github/workflows/deploy.yml` builds `@smart/web` on every push to `main` and publishes it to GitHub Pages.

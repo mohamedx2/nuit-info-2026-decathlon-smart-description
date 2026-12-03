@@ -58,3 +58,9 @@ test-output
 .env
 .env.*
 !.env.example
+
+# vercel
+.vercel
+
+.vercel
+.env*

@@ -6,16 +6,18 @@
     <base href="/" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <script>
-      try {
-        var savedScheme = localStorage.getItem('color-scheme');
-        if (savedScheme === 'light' || savedScheme === 'dark') {
-          document.querySelector('meta[name="color-scheme"]').content =
-            savedScheme;
-        }
-      } catch (e) {}
-    </script>
+    <meta
+      name="description"
+      content="Une fiche produit caméléon qui s'adapte au produit et à votre niveau."
+    />
+    <meta name="theme-color" content="#3643ba" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Rubik:wght@500;600;700&display=swap"
+    />
+    <link rel="preconnect" href="https://contents.mediadecathlon.com" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>

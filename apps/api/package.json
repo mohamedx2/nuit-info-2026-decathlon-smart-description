@@ -87,6 +87,7 @@
   "dependencies": {
     "express": "^4.21.2",
     "@smart/product-data": "workspace:*",
-    "@smart/ai-content": "workspace:*"
+    "@smart/ai-content": "workspace:*",
+    "@smart/ai-server": "workspace:*"
   }
 }

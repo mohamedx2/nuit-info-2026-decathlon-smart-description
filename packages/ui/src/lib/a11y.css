@@ -1,0 +1,102 @@
+/* Global adaptive modes driven by <A11yProvider> (attributes on <html>). */
+.sd-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.sd-a11y-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.sd-a11y-toolbar button {
+  min-height: var(--sd-touch, 2.75rem);
+  min-width: var(--sd-touch, 2.75rem);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.sd-a11y-toolbar button:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+.sd-a11y-toolbar button[aria-pressed='true'] {
+  background: #fff;
+  color: #101010;
+}
+.sd-a11y-toolbar > span {
+  font-weight: 700;
+  margin-inline-end: 0.15rem;
+}
+
+html[data-clean-reading] [data-priority='secondary'],
+html[data-clean-reading] [data-decorative] {
+  display: none !important;
+}
+html[data-clean-reading] body {
+  line-height: 1.8;
+}
+html[data-clean-reading] main {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+html[data-high-contrast] body {
+  background: #000;
+  color: #fff;
+}
+html[data-high-contrast] .sd-a11y-toolbar button[aria-pressed='true'] {
+  background: #ffff00;
+  color: #000;
+}
+html[data-high-contrast] a {
+  color: #ffff00;
+}
+html[data-high-contrast] * {
+  border-color: #fff !important;
+}
+
+html[data-readable-font] body {
+  font-family: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
+  letter-spacing: 0.05em;
+  word-spacing: 0.12em;
+  line-height: 1.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html[data-readable-font] {
+  --sd-font-heading: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
+  --sd-font-body: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
+}
+
+/* Small screens: keep the toolbar to one swipeable row instead of three wrapped rows. */
+@media (max-width: 40rem) {
+  .sd-a11y-toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-block: 0.25rem;
+    scrollbar-width: thin;
+  }
+  .sd-a11y-toolbar > * {
+    flex: none;
+  }
+}

@@ -46,11 +46,15 @@ Plus de détails : [docs/architecture.md](docs/architecture.md) · [docs/contrib
 
 ### Usage de l'IA
 
-- **Contrat agnostique** (`@smart/ai-content`) : génération de prompts structurés (`buildSystemPrompt`, `buildUserPrompt`) et adaptation JSON selon 3 niveaux (`beginner`, `intermediate`, `expert`) + contexte libre.
-- **Proxy serveur** (`apps/api`, `POST /api/ai/adapt`) : appel LLM côté serveur via `LLM_API_KEY` / `LLM_MODEL` (jamais exposé au navigateur), avec timeout et repli déterministe automatique (`adaptProductDeterministically`) lorsque la clé est absente ou en hébergement statique.
-- **Personnalisation UX** : tri/filtrage des avis par niveau de pratique, résumé audio (`speechSynthesis` en `fr-FR`) et mode lecture épurée.
+- **Personnalisation par niveau** (débutant / régulier / expert) : un moteur de règles côté navigateur adapte instantanément
+  le discours (vulgarisation + glossaire du jargon pour un débutant, fiche chiffrée pour un expert) et **trie les avis**
+  selon le profil, en expliquant pourquoi chaque avis est mis en avant.
+- **« ✨ Personnaliser avec l'IA »** : l'utilisateur peut décrire son projet ; un LLM (modèles gratuits via OpenRouter `openrouter/free`,
+  ou Claude `claude-opus-5-5` via l'API Anthropic ; sortie structurée validée par zod) réécrit la fiche côté serveur, sans jamais inventer de caractéristique. Sans clé API ou
+  en cas d'erreur, on retombe sur le moteur de règles : la page fonctionne toujours.
+- Les avis affichés sont des **exemples rédigés pour la démo** (les données fournies ne contiennent que la note moyenne).
+- Développement assisté par Claude Code (structure du monorepo, composants, tests).
 
 ### Difficultés rencontrées
 
-- **Exécution hybride statique + API** : garantir une fiche produit 100 % fonctionnelle sur GitHub Pages (sans backend) tout en exploitant le proxy Express dès qu'il est disponible.
-- **Accessibilité & lecture épurée** : concilier la richesse d'une fiche technique (calculateur de taille, accordéons composants, écosystème) avec un mode anti-surcharge cognitive et un contraste WCAG AA en modes clair/sombre.
+<!-- À compléter pendant la nuit. -->

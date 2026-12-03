@@ -17,15 +17,16 @@ product (cheap everyday socks vs. a technical Van Rysel gravel bike). Full brief
 
 ## Map
 
-| Path                                 | Package                            | Tags                       | Role                                                                              |
-| ------------------------------------ | ---------------------------------- | -------------------------- | --------------------------------------------------------------------------------- |
-| `apps/web`                           | `@smart/web`                       | `scope:web` `type:app`     | Product page shell, product picker, a11y skeleton                                 |
-| `apps/web-e2e`                       | `@smart/web-e2e`                   | —                          | Playwright tests for the web app                                                  |
-| `apps/api`                           | `@smart/api`                       | `scope:api` `type:app`     | `GET /api/products[/:id]`, `POST /api/ai/adapt`                                   |
-| `packages/feature-smart-description` | `@smart/feature-smart-description` | `scope:web` `type:feature` | `<SmartDescription>` + one layout per product profile                             |
-| `packages/ui`                        | `@smart/ui`                        | `scope:shared` `type:ui`   | Accessible presentational components (`Section`, `Rating`, `SpecList`)            |
-| `packages/product-data`              | `@smart/product-data`              | `scope:shared` `type:data` | Raw Decathlon JSON, `Product` model, `normalizeProduct`, `detectProfile`, catalog |
-| `packages/ai-content`                | `@smart/ai-content`                | `scope:shared` `type:util` | Provider-agnostic AI contract (levels, request/response, prompts)                 |
+| Path                                 | Package                            | Tags                       | Role                                                                                                           |
+| ------------------------------------ | ---------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `apps/web`                           | `@smart/web`                       | `scope:web` `type:app`     | Product page shell, product picker, a11y skeleton                                                              |
+| `apps/web-e2e`                       | `@smart/web-e2e`                   | —                          | Playwright tests for the web app                                                                               |
+| `apps/api`                           | `@smart/api`                       | `scope:api` `type:app`     | `GET /api/products[/:id]`, `POST /api/ai/adapt`                                                                |
+| `packages/feature-smart-description` | `@smart/feature-smart-description` | `scope:web` `type:feature` | `<SmartDescription>` + one layout per product profile                                                          |
+| `packages/ui`                        | `@smart/ui`                        | `scope:shared` `type:ui`   | Accessible components + a11y modes (`Section`, `Disclosure`, `A11yProvider/Toolbar`, `SpeakButton`)            |
+| `packages/product-data`              | `@smart/product-data`              | `scope:shared` `type:data` | Raw Decathlon JSON, `Product` model, `normalizeProduct`, `detectProfile`, catalog                              |
+| `packages/ai-content`                | `@smart/ai-content`                | `scope:shared` `type:data` | AI contract (zod schema), rules engine `adaptContent`, glossary, `rankReviews`, prompts (browser-safe, no SDK) |
+| `packages/ai-server`                 | `@smart/ai-server`                 | `scope:api` `type:data`    | `handleAdaptRequest`: Claude call (Anthropic SDK, structured output, refusal fallback) + rules fallback        |
 
 Details and data flow: [docs/architecture.md](docs/architecture.md).
 
@@ -56,9 +57,9 @@ New code goes in a generator-created project: `pnpm nx g @nx/react:library packa
    `ProductProfile` union + a layout component + tests. No product-ID `if`s in components.
 4. **Accessibility is a requirement, not a bonus**: semantic landmarks, every `<section>` labelled (use `<Section>`), keyboard
    reachable controls, visible focus, `lang="fr"`, WCAG AA contrast. Tests query by role/label (Testing Library / Playwright).
-5. **Secrets never reach the browser.** LLM calls happen in `apps/api` only, keys from env (`.env`, see `.env.example`).
+5. **Secrets never reach the browser.** LLM calls happen in `@smart/ai-server` only (used by `apps/api` and the Vercel function `tools/vercel/adapt-function.ts`), keys from env (`.env`, see `.env.example`).
    The web app calls `/api/ai/*`. Always provide a deterministic fallback when the LLM is unavailable.
-6. **Library imports use explicit `.ts` extensions** in node-consumed libs (`product-data`, `ai-content`) because the API runs
+6. **Library imports use explicit `.ts` extensions** in node-consumed libs (`product-data`, `ai-content`, `ai-server`) because the API runs
    TypeScript directly with Node. React libs use extensionless imports.
 7. UI copy is **French**; code, comments, commits and docs are **English**.
 8. Before you say "done": `pnpm affected` (or `pnpm check`) must pass, and `pnpm e2e` if you touched UI flows.
