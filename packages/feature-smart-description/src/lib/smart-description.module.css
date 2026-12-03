@@ -5,6 +5,8 @@
   margin-inline: auto;
   padding: clamp(1rem, 3vw, 2rem);
   color: var(--sd-text);
+  /* Re-derived here so the tint follows the profile accent set below. */
+  --sd-accent-soft: color-mix(in srgb, var(--sd-accent) 10%, var(--sd-surface));
 }
 /* Profile accents: energetic green for everyday products, Decathlon blue for technical gear. */
 .page[data-profile='everyday'] {
@@ -18,6 +20,7 @@
 :global(html[data-high-contrast]) .page {
   --sd-accent: #ffff00;
   --sd-accent-strong: #ffff00;
+  --sd-accent-soft: #000000;
 }
 .page h1,
 .page h3 {
