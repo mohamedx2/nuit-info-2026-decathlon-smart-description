@@ -195,6 +195,9 @@ importers:
 
   packages/feature-smart-description:
     dependencies:
+      '@smart/ai-content':
+        specifier: workspace:*
+        version: link:../ai-content
       '@smart/product-data':
         specifier: workspace:*
         version: link:../product-data

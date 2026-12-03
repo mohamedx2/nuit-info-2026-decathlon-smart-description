@@ -1,16 +1,549 @@
 .page {
-  max-width: 64rem;
+  --accent: light-dark(#3643ba, #7b8cff);
+  --accent-contrast: light-dark(#ffffff, #0b1020);
+  --surface-card: light-dark(#ffffff, #161b24);
+  --surface-muted: light-dark(#f3f5fa, #1f2633);
+  --border-subtle: light-dark(#d8dfec, #313a4b);
+  --text-primary: light-dark(#111827, #f3f6fc);
+  --color-text-muted: light-dark(#475569, #b6c2d4);
+
+  max-width: 68rem;
   margin-inline: auto;
   padding: 1.5rem;
+  color: var(--text-primary);
 }
+
 .page[data-profile='technical'] {
-  --accent: #3643ba;
+  --accent: light-dark(#283593, #8296ff);
+  --accent-tint: light-dark(#eef1ff, #1b223d);
 }
+
 .page[data-profile='everyday'] {
-  --accent: #7afd52;
+  --accent: light-dark(#0f766e, #4ade80);
+  --accent-tint: light-dark(#ecfdf5, #122922);
 }
+
+.page[data-clean-reading='true'] {
+  max-width: 48rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.page[data-clean-reading='true'] .hero {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .brand {
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--accent);
+}
+
+.profileBadge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.title {
+  margin: 0.5rem 0;
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.ratingPriceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: 0.5rem;
+}
+
+.price {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.catchline {
+  font-size: 1.05rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.swatches {
+  margin-top: 1rem;
+}
+
+.swatchLabel {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+
+.swatchList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.swatchButton {
+  min-inline-size: 40px;
+  min-block-size: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 2px solid var(--border-subtle);
+  background: var(--surface-card);
+  cursor: pointer;
+}
+
+.swatchButton[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-tint);
+}
+
+.swatchDot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.3));
+}
+
+.gallery {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.heroImageFrame {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  aspect-ratio: 1 / 1;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.thumbStrip {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.thumbButton {
+  min-inline-size: 56px;
+  min-block-size: 56px;
+  padding: 0.2rem;
+  border-radius: 0.5rem;
+  border: 2px solid var(--border-subtle);
+  background: #ffffff;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.thumbButton[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.thumbImage {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+}
+
+.aiPanel {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 0.9rem;
+  background: var(--accent-tint);
+  border: 1px solid var(--border-subtle);
+}
+
+.aiHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.aiHeading {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.aiSubtext {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.aiSourceBadge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.aiControls {
+  display: grid;
+  gap: 0.9rem;
+  margin-block: 1rem;
+}
+
+.levelGroup,
+.chipGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.levelButton,
+.chipButton,
+.primaryButton,
+.secondaryButton {
+  min-block-size: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.levelButton[aria-pressed='true'],
+.chipButton[aria-pressed='true'],
+.primaryButton {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.intentForm {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.intentLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.intentRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.intentInput {
+  flex: 1 1 14rem;
+  min-block-size: 40px;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.aiCard {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.aiCardHeadline {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.aiCardSummary {
+  margin: 0 0 0.75rem;
+}
+
+.aiHighlights {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.audioRow {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.layoutGrid {
+  display: grid;
+}
+
+.simulatorGrid,
+.calculatorGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+}
+
+.subTitle {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.totalLine {
+  margin: 0.75rem 0 0;
+  font-size: 1.05rem;
+}
+
+.calculatorBox {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.calcLabel {
+  font-weight: 600;
+}
+
+.rangeInput {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.quickMetrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.metricTile {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.6rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.metricLabel {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.metricValue {
+  font-size: 1rem;
+}
+
+.accordionList {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.accordionItem {
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.6rem;
+  background: var(--surface-muted);
+}
+
+.accordionSummary {
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-block-size: 40px;
+}
+
+.accordionBody {
+  padding: 0 1rem 0.9rem;
+}
+
+.accordionBody > p {
+  margin: 0;
+}
+
+.linksRow {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.spareBadge {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.ecosystemGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.9rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ecosystemCard {
+  padding: 0.9rem;
+  border-radius: 0.65rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ecosystemCard > p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+}
+
+.ecoCategory {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.bulletList {
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.leadText {
+  margin-top: 0;
+}
+
+.mutedNote {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.reviewsControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.reviewSearch {
+  min-inline-size: 14rem;
+}
+
+.reviewsList {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reviewCard {
+  padding: 0.9rem 1rem;
+  border-radius: 0.65rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.reviewHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.reviewTitle {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+}
+
+.reviewBody {
+  margin: 0;
+}
+
+.visuallyHidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

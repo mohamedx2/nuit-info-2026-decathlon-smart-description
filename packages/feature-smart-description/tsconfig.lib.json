@@ -2,6 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "dist",
+    "lib": ["es2022", "dom"],
     "types": [
       "node",
       "@nx/react/typings/cssmodule.d.ts",
@@ -45,6 +46,9 @@
     },
     {
       "path": "../product-data/tsconfig.lib.json"
+    },
+    {
+      "path": "../ai-content/tsconfig.lib.json"
     }
   ]
 }
