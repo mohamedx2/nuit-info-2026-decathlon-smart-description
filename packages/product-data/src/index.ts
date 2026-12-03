@@ -4,3 +4,4 @@ export * from './lib/normalize.ts';
 export * from './lib/catalog.ts';
 export * from './lib/size-guide.ts';
 export * from './lib/accessories.ts';
+export * from './lib/reviews.ts';

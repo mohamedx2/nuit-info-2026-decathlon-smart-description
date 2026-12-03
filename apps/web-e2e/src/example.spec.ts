@@ -35,3 +35,22 @@ test('clean reading mode hides secondary sections', async ({ page }) => {
     page.getByRole('region', { name: 'Fiche technique' }),
   ).toBeVisible();
 });
+
+test('content and review order adapt to the user level', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Produit :').selectOption('342976');
+  await page.getByLabel('Expert').check();
+  await expect(
+    page.getByRole('region', { name: 'Pour vous — Expert' }),
+  ).toContainText('12 vitesses');
+  await page.getByLabel('Débutant').check();
+  await expect(
+    page.getByRole('region', { name: 'Pour vous — Débutant' }),
+  ).toContainText('Mots techniques expliqués');
+  await expect(
+    page
+      .getByRole('region', { name: 'Avis triés pour vous' })
+      .getByRole('listitem')
+      .first(),
+  ).toContainText('Débutant');
+});

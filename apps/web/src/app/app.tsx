@@ -3,6 +3,8 @@ import { PRODUCTS } from '@smart/product-data';
 import { SmartDescription } from '@smart/feature-smart-description';
 import { A11yProvider, A11yToolbar } from '@smart/ui';
 
+const AI_ENDPOINT = `${import.meta.env.VITE_API_URL ?? ''}/api/ai/adapt`;
+
 export function App() {
   const [productId, setProductId] = useState(PRODUCTS[0].id);
   const product = PRODUCTS.find((p) => p.id === productId) ?? PRODUCTS[0];
@@ -30,7 +32,11 @@ export function App() {
         <A11yToolbar />
       </header>
       <main id="main">
-        <SmartDescription product={product} />
+        <SmartDescription
+          key={product.id}
+          product={product}
+          aiEndpoint={AI_ENDPOINT}
+        />
       </main>
     </A11yProvider>
   );

@@ -32,6 +32,9 @@
   ],
   "references": [
     {
+      "path": "../../packages/ai-server/tsconfig.lib.json"
+    },
+    {
       "path": "../../packages/ai-content/tsconfig.lib.json"
     },
     {

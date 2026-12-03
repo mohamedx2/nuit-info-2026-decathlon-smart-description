@@ -23,6 +23,9 @@
     },
     {
       "path": "./packages/feature-smart-description"
+    },
+    {
+      "path": "./packages/ai-server"
     }
   ]
 }

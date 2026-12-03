@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@smart/product-data": "workspace:*",
-    "@smart/ui": "workspace:*"
+    "@smart/ui": "workspace:*",
+    "@smart/ai-content": "workspace:*"
   }
 }
