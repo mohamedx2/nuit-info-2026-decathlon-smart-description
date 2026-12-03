@@ -1,0 +1,66 @@
+/* Global adaptive modes driven by <A11yProvider> (attributes on <html>). */
+.sd-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.sd-a11y-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.sd-a11y-toolbar button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.25rem;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.sd-a11y-toolbar button[aria-pressed='true'] {
+  background: #fff;
+  color: #101010;
+}
+
+html[data-clean-reading] [data-priority='secondary'],
+html[data-clean-reading] [data-decorative] {
+  display: none !important;
+}
+html[data-clean-reading] body {
+  line-height: 1.8;
+}
+html[data-clean-reading] main {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+html[data-high-contrast] body {
+  background: #000;
+  color: #fff;
+}
+html[data-high-contrast] a {
+  color: #ffff00;
+}
+html[data-high-contrast] * {
+  border-color: #fff !important;
+}
+
+html[data-readable-font] body {
+  font-family: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
+  letter-spacing: 0.05em;
+  word-spacing: 0.12em;
+  line-height: 1.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,16 +1,27 @@
-import type { ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import styles from './ui.module.css';
 
 export interface SectionProps {
   id: string;
   title: string;
+  /** Secondary sections are hidden in "clean reading" mode (anti cognitive overload). */
+  priority?: 'primary' | 'secondary';
   children: ReactNode;
 }
 
 /** Semantic, labelled section (a11y: region landmark with a heading). */
-export function Section({ id, title, children }: SectionProps) {
+export function Section({
+  id,
+  title,
+  priority = 'primary',
+  children,
+}: SectionProps) {
   return (
-    <section aria-labelledby={`${id}-title`} className={styles.section}>
+    <section
+      aria-labelledby={`${id}-title`}
+      className={styles.section}
+      data-priority={priority}
+    >
       <h2 id={`${id}-title`}>{title}</h2>
       {children}
     </section>
@@ -18,9 +29,13 @@ export function Section({ id, title, children }: SectionProps) {
 }
 
 export function Rating({ average, count }: { average: number; count: number }) {
+  const rounded = Math.round(average);
   return (
     <p className={styles.rating}>
-      <span aria-hidden="true">{'★'.repeat(Math.round(average))}</span>
+      <span aria-hidden="true">
+        {'★'.repeat(rounded)}
+        {'☆'.repeat(5 - rounded)}
+      </span>{' '}
       <span>
         {average.toFixed(1)}/5 — {count.toLocaleString('fr-FR')} avis
       </span>
@@ -42,5 +57,67 @@ export function SpecList({
         </div>
       ))}
     </dl>
+  );
+}
+
+/** Accessible disclosure (button + aria-expanded/aria-controls). */
+export function Disclosure({
+  title,
+  children,
+  defaultOpen = false,
+}: {
+  title: string;
+  children: ReactNode;
+  defaultOpen?: boolean;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  const panelId = useId();
+  return (
+    <div className={styles.disclosure}>
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span aria-hidden="true">{open ? '−' : '+'}</span> {title}
+        </button>
+      </h3>
+      <div id={panelId} hidden={!open}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** Collapsible list: one disclosure per item (long technical texts). */
+export function DisclosureList({
+  items,
+}: {
+  items: { label: string; value: string }[];
+}) {
+  return (
+    <div>
+      {items.map((item, i) => (
+        <Disclosure key={`${item.label}-${i}`} title={item.label}>
+          <p className={styles.prewrap}>{item.value}</p>
+        </Disclosure>
+      ))}
+    </div>
+  );
+}
+
+export function Badge({
+  children,
+  tone = 'neutral',
+}: {
+  children: ReactNode;
+  tone?: 'neutral' | 'success' | 'warning' | 'danger';
+}) {
+  return (
+    <span className={styles.badge} data-tone={tone}>
+      {children}
+    </span>
   );
 }

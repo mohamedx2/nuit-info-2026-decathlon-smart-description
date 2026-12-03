@@ -17,15 +17,15 @@ product (cheap everyday socks vs. a technical Van Rysel gravel bike). Full brief
 
 ## Map
 
-| Path                                 | Package                            | Tags                       | Role                                                                              |
-| ------------------------------------ | ---------------------------------- | -------------------------- | --------------------------------------------------------------------------------- |
-| `apps/web`                           | `@smart/web`                       | `scope:web` `type:app`     | Product page shell, product picker, a11y skeleton                                 |
-| `apps/web-e2e`                       | `@smart/web-e2e`                   | —                          | Playwright tests for the web app                                                  |
-| `apps/api`                           | `@smart/api`                       | `scope:api` `type:app`     | `GET /api/products[/:id]`, `POST /api/ai/adapt`                                   |
-| `packages/feature-smart-description` | `@smart/feature-smart-description` | `scope:web` `type:feature` | `<SmartDescription>` + one layout per product profile                             |
-| `packages/ui`                        | `@smart/ui`                        | `scope:shared` `type:ui`   | Accessible presentational components (`Section`, `Rating`, `SpecList`)            |
-| `packages/product-data`              | `@smart/product-data`              | `scope:shared` `type:data` | Raw Decathlon JSON, `Product` model, `normalizeProduct`, `detectProfile`, catalog |
-| `packages/ai-content`                | `@smart/ai-content`                | `scope:shared` `type:util` | Provider-agnostic AI contract (levels, request/response, prompts)                 |
+| Path                                 | Package                            | Tags                       | Role                                                                                                |
+| ------------------------------------ | ---------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------- |
+| `apps/web`                           | `@smart/web`                       | `scope:web` `type:app`     | Product page shell, product picker, a11y skeleton                                                   |
+| `apps/web-e2e`                       | `@smart/web-e2e`                   | —                          | Playwright tests for the web app                                                                    |
+| `apps/api`                           | `@smart/api`                       | `scope:api` `type:app`     | `GET /api/products[/:id]`, `POST /api/ai/adapt`                                                     |
+| `packages/feature-smart-description` | `@smart/feature-smart-description` | `scope:web` `type:feature` | `<SmartDescription>` + one layout per product profile                                               |
+| `packages/ui`                        | `@smart/ui`                        | `scope:shared` `type:ui`   | Accessible components + a11y modes (`Section`, `Disclosure`, `A11yProvider/Toolbar`, `SpeakButton`) |
+| `packages/product-data`              | `@smart/product-data`              | `scope:shared` `type:data` | Raw Decathlon JSON, `Product` model, `normalizeProduct`, `detectProfile`, catalog                   |
+| `packages/ai-content`                | `@smart/ai-content`                | `scope:shared` `type:util` | Provider-agnostic AI contract (levels, request/response, prompts)                                   |
 
 Details and data flow: [docs/architecture.md](docs/architecture.md).
 

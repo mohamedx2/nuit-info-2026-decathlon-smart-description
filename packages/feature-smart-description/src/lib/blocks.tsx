@@ -4,7 +4,7 @@ import {
   recommendSize,
   type Product,
 } from '@smart/product-data';
-import { Section } from '@smart/ui';
+import { Badge, Section } from '@smart/ui';
 import styles from './smart-description.module.css';
 
 const eur = (n: number) =>
@@ -22,7 +22,7 @@ export function OfferBlock({ product }: { product: Product }) {
             <del aria-label={`Ancien prix ${eur(offer.previousPrice)}`}>
               {eur(offer.previousPrice)}
             </del>{' '}
-            <span className={styles.badge}>-{offer.discountPercent} %</span>
+            <Badge tone="danger">-{offer.discountPercent} %</Badge>
           </>
         )}
       </p>
@@ -89,7 +89,11 @@ export function AccessoriesBlock({ product }: { product: Product }) {
   const accessories = recommendAccessories(product);
   if (accessories.length === 0) return null;
   return (
-    <Section id="accessories" title="Complétez votre équipement">
+    <Section
+      id="accessories"
+      title="Complétez votre équipement"
+      priority="secondary"
+    >
       <ul className={styles.cards}>
         {accessories.map((a) => (
           <li key={a.id}>
@@ -108,7 +112,11 @@ export function AccessoriesBlock({ product }: { product: Product }) {
 export function SecondLifeBlock({ product }: { product: Product }) {
   const s = product.secondLife;
   return (
-    <Section id="second-life" title="Seconde vie & réparabilité">
+    <Section
+      id="second-life"
+      title="Seconde vie & réparabilité"
+      priority="secondary"
+    >
       <p>
         Indice de réparabilité : <strong>{s.repairabilityScore}/10</strong>
       </p>

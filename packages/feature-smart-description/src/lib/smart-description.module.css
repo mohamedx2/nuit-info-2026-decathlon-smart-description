@@ -39,13 +39,6 @@
   font-weight: 400;
   color: #595959;
 }
-.badge {
-  font-size: 0.9rem;
-  background: #b00020;
-  color: #fff;
-  padding: 0.1rem 0.4rem;
-  border-radius: 0.25rem;
-}
 .sizes {
   display: flex;
   flex-wrap: wrap;
