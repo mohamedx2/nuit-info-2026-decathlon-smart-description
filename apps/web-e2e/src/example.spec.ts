@@ -11,3 +11,12 @@ test('switches layout between socks and gravel bike', async ({ page }) => {
     page.getByRole('region', { name: "Pourquoi vous allez l'aimer" }),
   ).toBeVisible();
 });
+
+test('smart size guide recommends a sock size from shoe size', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByLabel('Produit :').selectOption('300219');
+  await page.getByLabel('Votre pointure').fill('41');
+  await expect(page.getByRole('status')).toContainText('39/42');
+});

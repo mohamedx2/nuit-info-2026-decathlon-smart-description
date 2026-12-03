@@ -1,5 +1,10 @@
 # Deployment
 
+## Previews & production (Vercel)
+
+The Vercel project `smart-description` is connected to this repo through `vercel.json`. Every PR gets a preview URL
+(posted by the Vercel bot on the PR), and `main` deploys to production.
+
 ## Web (GitHub Pages) — automatic
 
 `.github/workflows/deploy.yml` builds `@smart/web` on every push to `main` and publishes it to GitHub Pages.
