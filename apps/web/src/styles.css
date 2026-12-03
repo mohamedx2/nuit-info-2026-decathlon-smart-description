@@ -1,33 +1,198 @@
 :root {
+  color-scheme: light dark;
   font-family:
     system-ui,
     -apple-system,
     'Segoe UI',
     Roboto,
     sans-serif;
-  color: #101010;
-  background: #fff;
-  line-height: 1.5;
+  color: light-dark(#10141e, #f2f5fa);
+  background: light-dark(#f6f8fc, #0e1218);
+  line-height: 1.55;
 }
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
 }
-nav {
-  padding: 1rem 1.5rem;
-  background: #3643ba;
-  color: #fff;
+
+.app-shell[data-font-scale='large'] {
+  font-size: 1.125rem;
 }
+
+.app-shell[data-font-scale='xlarge'] {
+  font-size: 1.25rem;
+}
+
+.app-shell[data-relaxed-spacing='true'] {
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  word-spacing: 0.1em;
+}
+
+.app-shell[data-high-contrast='true'] {
+  background: light-dark(#ffffff, #000000);
+  color: light-dark(#000000, #ffffff);
+}
+
+.app-shell[data-high-contrast='true'] * {
+  border-color: light-dark(#000000, #ffffff) !important;
+}
+
+.site-header {
+  background: light-dark(#243199, #131b4d);
+  color: #ffffff;
+  border-bottom: 1px solid light-dark(#1c277d, #2e3b88);
+}
+
+.header-inner {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.brand-pill {
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.4rem;
+  background: #ffffff;
+  color: #1c277d;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.product-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.product-select {
+  min-block-size: 40px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: light-dark(#ffffff, #1b2234);
+  color: light-dark(#10141e, #f2f5fa);
+  font: inherit;
+  font-weight: 600;
+}
+
+.a11y-bar {
+  background: light-dark(#ffffff, #151a23);
+  border-bottom: 1px solid light-dark(#d8dfec, #2c3445);
+}
+
+.a11y-inner {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: 0.65rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.a11y-toggle-btn,
+.a11y-chip {
+  min-block-size: 38px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid light-dark(#cbd5e1, #384152);
+  background: light-dark(#f8fafc, #1e2532);
+  color: light-dark(#0f172a, #f1f5f9);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.a11y-toggle-btn[aria-expanded='true'],
+.a11y-chip[aria-pressed='true'] {
+  background: light-dark(#243199, #4f61e6);
+  color: #ffffff;
+  border-color: light-dark(#243199, #4f61e6);
+}
+
+.a11y-panel {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: 0.75rem 1.5rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid light-dark(#e5e9f2, #262e3d);
+}
+
+.a11y-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.a11y-group-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: light-dark(#334155, #cbd5e1);
+  margin-inline-end: 0.25rem;
+}
+
+.site-footer {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  color: light-dark(#475569, #94a3b8);
+  border-top: 1px solid light-dark(#d8dfec, #2c3445);
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
 }
+
 .skip-link:focus {
+  position: fixed;
   left: 1rem;
   top: 1rem;
-  background: #fff;
-  padding: 0.5rem;
-  z-index: 10;
+  background: #ffffff;
+  color: #10141e;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  z-index: 20;
 }
+
 :focus-visible {
   outline: 3px solid #ffbf00;
   outline-offset: 2px;
