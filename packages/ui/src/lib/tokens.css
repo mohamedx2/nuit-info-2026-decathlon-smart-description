@@ -1,0 +1,148 @@
+/*
+ * Design tokens (ui-ux-pro-max "Vibrant & Block-based" adapted for Decathlon):
+ * Rubik headings / Nunito Sans body, semantic colours, 200–300 ms transitions.
+ * Components use these variables, never raw hex. Accent is set per product profile.
+ * Every text/background pair below meets WCAG AA (4.5:1).
+ */
+:root {
+  --sd-font-heading: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sd-font-body:
+    'Nunito Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --sd-bg: #f4f6f8;
+  --sd-surface: #ffffff;
+  --sd-surface-muted: #eef2f5;
+  --sd-text: #0f1b2a;
+  --sd-text-muted: #475569;
+  --sd-border: #d5dde4;
+  --sd-brand: #3643ba;
+  --sd-brand-contrast: #ffffff;
+
+  /* Profile accent (overridden by [data-profile]). */
+  --sd-accent: #047857;
+  --sd-accent-strong: #065f46;
+  --sd-accent-contrast: #ffffff;
+  --sd-accent-soft: color-mix(in srgb, var(--sd-accent) 10%, var(--sd-surface));
+
+  --sd-cta: #c2410c;
+  --sd-cta-strong: #9a3412;
+  --sd-cta-contrast: #ffffff;
+  --sd-success: #047857;
+  --sd-danger: #b91c1c;
+  --sd-danger-contrast: #ffffff;
+  --sd-warning-bg: #fde68a;
+  --sd-warning-text: #713f12;
+  --sd-star: #b45309;
+  --sd-focus: #0f1b2a;
+  --sd-focus-on-dark: #ffbf00;
+
+  --sd-radius-sm: 0.5rem;
+  --sd-radius: 0.875rem;
+  --sd-radius-lg: 1.25rem;
+  --sd-radius-pill: 999px;
+  --sd-shadow-sm:
+    0 1px 2px rgb(15 27 42 / 0.06), 0 1px 3px rgb(15 27 42 / 0.08);
+  --sd-shadow: 0 4px 12px rgb(15 27 42 / 0.08), 0 1px 3px rgb(15 27 42 / 0.06);
+  --sd-shadow-lg: 0 16px 40px rgb(15 27 42 / 0.12);
+
+  --sd-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --sd-duration: 200ms;
+  --sd-duration-slow: 300ms;
+  --sd-touch: 2.75rem; /* 44px minimum touch target */
+}
+
+html[data-high-contrast] {
+  --sd-bg: #000000;
+  --sd-surface: #000000;
+  --sd-surface-muted: #000000;
+  --sd-text: #ffffff;
+  --sd-text-muted: #ffffff;
+  --sd-border: #ffffff;
+  --sd-brand: #000000;
+  --sd-accent: #ffff00;
+  --sd-accent-strong: #ffff00;
+  --sd-accent-contrast: #000000;
+  --sd-accent-soft: #000000;
+  --sd-cta: #ffff00;
+  --sd-cta-strong: #ffffff;
+  --sd-cta-contrast: #000000;
+  --sd-success: #ffff00;
+  --sd-danger: #ffffff;
+  --sd-danger-contrast: #000000;
+  --sd-warning-bg: #ffff00;
+  --sd-warning-text: #000000;
+  --sd-star: #ffff00;
+  --sd-focus: #ffff00;
+  --sd-shadow-sm: none;
+  --sd-shadow: none;
+  --sd-shadow-lg: none;
+}
+
+/* Buttons shared by every package. */
+.sd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--sd-touch);
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--sd-radius-pill);
+  border: 2px solid transparent;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--sd-duration) var(--sd-ease),
+    border-color var(--sd-duration) var(--sd-ease),
+    color var(--sd-duration) var(--sd-ease),
+    transform var(--sd-duration) var(--sd-ease),
+    box-shadow var(--sd-duration) var(--sd-ease);
+}
+.sd-btn:active {
+  transform: translateY(1px);
+}
+.sd-btn:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+.sd-btn--cta {
+  background: var(--sd-cta);
+  color: var(--sd-cta-contrast);
+  box-shadow: var(--sd-shadow-sm);
+}
+.sd-btn--cta:hover {
+  background: var(--sd-cta-strong);
+  box-shadow: var(--sd-shadow);
+}
+.sd-btn--accent {
+  background: var(--sd-accent);
+  color: var(--sd-accent-contrast);
+}
+.sd-btn--accent:hover {
+  background: var(--sd-accent-strong);
+}
+.sd-btn--ghost {
+  background: var(--sd-surface);
+  color: var(--sd-text);
+  border-color: var(--sd-border);
+}
+.sd-btn--ghost:hover {
+  border-color: var(--sd-accent);
+  color: var(--sd-accent-strong);
+}
+.sd-btn[aria-pressed='true'] {
+  border-color: var(--sd-accent);
+  background: var(--sd-accent-soft);
+  color: var(--sd-text);
+}
+
+@keyframes sd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sd-spin {
+  animation: sd-spin 0.9s linear infinite;
+}

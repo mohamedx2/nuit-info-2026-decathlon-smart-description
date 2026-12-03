@@ -4,7 +4,16 @@ import {
   recommendSize,
   type Product,
 } from '@smart/product-data';
-import { Badge, Section } from '@smart/ui';
+import {
+  Badge,
+  IconCheck,
+  IconExternal,
+  IconLeaf,
+  IconRuler,
+  IconShield,
+  IconWrench,
+  Section,
+} from '@smart/ui';
 import styles from './smart-description.module.css';
 
 const eur = (n: number) =>
@@ -27,7 +36,7 @@ export function OfferBlock({ product }: { product: Product }) {
         )}
       </p>
       {offer.packQuantity > 1 && (
-        <p>
+        <p className={styles.unit}>
           Lot de {offer.packQuantity} — soit{' '}
           <strong>{eur(offer.unitPrice)}</strong> la paire
         </p>
@@ -47,19 +56,25 @@ export function SizeGuideBlock({ product }: { product: Product }) {
       id="size-guide"
       title={isShoe ? 'Quelle taille prendre ?' : 'Trouver la taille de cadre'}
     >
-      <label htmlFor={inputId}>
-        {isShoe ? 'Votre pointure' : 'Votre taille (cm)'}
-      </label>{' '}
-      <input
-        id={inputId}
-        type="number"
-        inputMode="numeric"
-        min={isShoe ? 30 : 120}
-        max={isShoe ? 50 : 220}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-      />
-      <p role="status" aria-live="polite">
+      <div className={styles.field}>
+        <label htmlFor={inputId}>
+          {isShoe ? 'Votre pointure' : 'Votre taille (cm)'}
+        </label>
+        <div className={styles.inputWrap}>
+          <IconRuler />
+          <input
+            id={inputId}
+            type="number"
+            inputMode="numeric"
+            min={isShoe ? 30 : 120}
+            max={isShoe ? 50 : 220}
+            placeholder={isShoe ? 'ex. 41' : 'ex. 176'}
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+          />
+        </div>
+      </div>
+      <p className={styles.recommendation} role="status" aria-live="polite">
         {rec?.reason}
       </p>
       <ul className={styles.sizes}>
@@ -68,16 +83,19 @@ export function SizeGuideBlock({ product }: { product: Product }) {
             key={s.label}
             data-recommended={rec?.size?.label === s.label || undefined}
           >
-            <strong>{s.label}</strong>{' '}
-            {isShoe
-              ? s.availableOnline
-                ? 'en stock'
-                : 'épuisé en ligne'
-              : s.storesWithStock > 0
-                ? `en magasin/atelier (${s.storesWithStock})`
-                : s.availableOnline
-                  ? 'en ligne uniquement'
-                  : 'indisponible'}
+            {rec?.size?.label === s.label && <IconCheck size={16} />}
+            <strong>{s.label}</strong>
+            <span>
+              {isShoe
+                ? s.availableOnline
+                  ? 'en stock'
+                  : 'épuisé en ligne'
+                : s.storesWithStock > 0
+                  ? `en magasin/atelier (${s.storesWithStock})`
+                  : s.availableOnline
+                    ? 'en ligne uniquement'
+                    : 'indisponible'}
+            </span>
           </li>
         ))}
       </ul>
@@ -97,11 +115,13 @@ export function AccessoriesBlock({ product }: { product: Product }) {
       <ul className={styles.cards}>
         {accessories.map((a) => (
           <li key={a.id}>
+            <p className={styles.cardPrice}>dès {eur(a.priceFrom)}</p>
             <a href={a.url} target="_blank" rel="noreferrer">
               {a.name}
+              <IconExternal size={16} />
+              <span className="sd-visually-hidden"> (nouvel onglet)</span>
             </a>
             <p>{a.reason}</p>
-            <p>dès {eur(a.priceFrom)}</p>
           </li>
         ))}
       </ul>
@@ -117,31 +137,47 @@ export function SecondLifeBlock({ product }: { product: Product }) {
       title="Seconde vie & réparabilité"
       priority="secondary"
     >
-      <p>
-        Indice de réparabilité : <strong>{s.repairabilityScore}/10</strong>
-      </p>
-      <meter
-        min={0}
-        max={10}
-        value={s.repairabilityScore}
-        aria-label="Indice de réparabilité"
-      />
-      <ul>
+      <div className={styles.score}>
+        <p>
+          Indice de réparabilité : <strong>{s.repairabilityScore}/10</strong>
+        </p>
+        <meter
+          min={0}
+          max={10}
+          low={4}
+          high={7}
+          optimum={10}
+          value={s.repairabilityScore}
+          aria-label="Indice de réparabilité"
+        />
+      </div>
+      <ul className={styles.facts}>
         <li>
+          <IconShield />
           Garantie {s.guaranteeYears} an{s.guaranteeYears > 1 ? 's' : ''}
           {s.guaranteeDetails ? ` — ${s.guaranteeDetails}` : ''}
         </li>
         {s.sparePartsUrl && (
           <li>
+            <IconWrench />
             <a href={s.sparePartsUrl} target="_blank" rel="noreferrer">
               Pièces détachées disponibles
+              <span className="sd-visually-hidden"> (nouvel onglet)</span>
             </a>
           </li>
         )}
         {s.climateImpactKgCO2e !== undefined && (
-          <li>Impact climat : {s.climateImpactKgCO2e} kg CO₂e</li>
+          <li>
+            <IconLeaf />
+            Impact climat : {s.climateImpactKgCO2e} kg CO₂e
+          </li>
         )}
-        {s.care && <li>Entretien : {s.care}</li>}
+        {s.care && (
+          <li>
+            <IconCheck />
+            <span className={styles.prewrap}>Entretien : {s.care}</span>
+          </li>
+        )}
       </ul>
     </Section>
   );

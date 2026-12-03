@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
+import { IconStop, IconVolume } from './icons';
 
 export interface SpeakButtonProps {
   /** Text read aloud (French voice when available). */
   text: string;
   label?: string;
+  className?: string;
 }
 
 /** Audio summary via the Web Speech API. Renders nothing if unsupported. */
 export function SpeakButton({
   text,
   label = 'Écouter le résumé',
+  className = 'sd-btn sd-btn--ghost',
 }: SpeakButtonProps) {
   const synth =
     typeof window !== 'undefined' ? window.speechSynthesis : undefined;
@@ -36,8 +39,13 @@ export function SpeakButton({
   };
 
   return (
-    <button type="button" onClick={toggle} aria-pressed={speaking}>
-      <span aria-hidden="true">{speaking ? '⏹' : '🔊'}</span>{' '}
+    <button
+      type="button"
+      className={className}
+      onClick={toggle}
+      aria-pressed={speaking}
+    >
+      {speaking ? <IconStop /> : <IconVolume />}
       {speaking ? 'Arrêter la lecture' : label}
     </button>
   );

@@ -3,6 +3,11 @@ import type { ExpertiseLevel } from '@smart/ai-content';
 import type { Product } from '@smart/product-data';
 import {
   DisclosureList,
+  IconArrowRight,
+  IconCheck,
+  IconShield,
+  IconStore,
+  IconWrench,
   Rating,
   Section,
   SpeakButton,
@@ -14,6 +19,7 @@ import {
   SecondLifeBlock,
   SizeGuideBlock,
 } from './blocks';
+import { Gallery } from './gallery';
 import {
   LevelPicker,
   PersonalizedBlock,
@@ -45,15 +51,8 @@ export function SmartDescription({
       aria-labelledby="product-title"
     >
       <header className={styles.hero}>
-        {product.images[0] && (
-          <img
-            src={product.images[0]}
-            alt={product.name}
-            width={320}
-            height={320}
-          />
-        )}
-        <div>
+        <Gallery images={product.images} name={product.name} />
+        <div className={styles.buyBox}>
           <p className={styles.brand}>{product.brand}</p>
           <h1 id="product-title">{product.name}</h1>
           <Rating
@@ -61,16 +60,37 @@ export function SmartDescription({
             count={product.rating.count}
           />
           <OfferBlock product={product} />
-          <p>{product.catchline}</p>
-          <SpeakButton text={buildSpokenSummary(product)} />
+          <p className={styles.catchline}>{product.catchline}</p>
+          <ul className={styles.keyPoints}>
+            {product.benefits.slice(0, 3).map((b) => (
+              <li key={b.label}>
+                <IconCheck className={styles.keyIcon} />
+                <span>
+                  <strong>{b.label}</strong> — {b.value}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.actions}>
+            <a className="sd-btn sd-btn--cta" href="#size-guide">
+              {product.sizeGuide.kind === 'shoe-size'
+                ? 'Choisir ma taille'
+                : 'Trouver ma taille de cadre'}
+              <IconArrowRight />
+            </a>
+            <SpeakButton text={buildSpokenSummary(product)} />
+          </div>
+          <TrustRow product={product} />
         </div>
       </header>
-      <LevelPicker level={level} onChange={setLevel} />
-      <PersonalizedBlock
-        product={product}
-        level={level}
-        aiEndpoint={aiEndpoint}
-      />
+      <div className={styles.personal}>
+        <LevelPicker level={level} onChange={setLevel} />
+        <PersonalizedBlock
+          product={product}
+          level={level}
+          aiEndpoint={aiEndpoint}
+        />
+      </div>
       {product.profile === 'technical' ? (
         <TechnicalLayout product={product} />
       ) : (
@@ -78,6 +98,29 @@ export function SmartDescription({
       )}
       <ReviewsBlock product={product} level={level} />
     </article>
+  );
+}
+
+function TrustRow({ product }: { product: Product }) {
+  const { guaranteeYears, repairabilityScore } = product.secondLife;
+  const stores = Math.max(0, ...product.sizes.map((s) => s.storesWithStock));
+  return (
+    <ul className={styles.trust} aria-label="Engagements">
+      <li>
+        <IconShield />
+        Garantie {guaranteeYears} an{guaranteeYears > 1 ? 's' : ''}
+      </li>
+      <li>
+        <IconWrench />
+        Réparabilité {repairabilityScore}/10
+      </li>
+      {stores > 0 && (
+        <li>
+          <IconStore />
+          En stock dans {stores} magasin{stores > 1 ? 's' : ''}
+        </li>
+      )}
+    </ul>
   );
 }
 

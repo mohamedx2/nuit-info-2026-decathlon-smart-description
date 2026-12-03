@@ -8,7 +8,7 @@ import {
   type ExpertiseLevel,
 } from '@smart/ai-content';
 import { getReviews, type Product } from '@smart/product-data';
-import { Badge, Disclosure, Section } from '@smart/ui';
+import { Badge, Disclosure, IconSparkles, Section } from '@smart/ui';
 import styles from './smart-description.module.css';
 
 export function LevelPicker({
@@ -23,7 +23,7 @@ export function LevelPicker({
     <fieldset className={styles.levels}>
       <legend>Mon niveau</legend>
       {EXPERTISE_LEVELS.map((l) => (
-        <label key={l}>
+        <label key={l} data-checked={level === l || undefined}>
           <input
             type="radio"
             name={name}
@@ -89,14 +89,15 @@ export function PersonalizedBlock({
       <div aria-live="polite" aria-busy={status === 'loading'}>
         <p>
           <Badge tone={content.source === 'llm' ? 'success' : 'neutral'}>
+            {content.source === 'llm' && <IconSparkles size={14} />}
             {content.source === 'llm'
-              ? '✨ Rédigé par IA'
+              ? 'Rédigé par IA'
               : 'Adapté automatiquement'}
           </Badge>
         </p>
         <h3>{content.headline}</h3>
         <p>{content.summary}</p>
-        <ul>
+        <ul className={styles.highlights}>
           {content.highlights.map((h) => (
             <li key={h}>{h}</li>
           ))}
@@ -134,7 +135,9 @@ export function PersonalizedBlock({
             void personalize();
           }}
         >
-          <label htmlFor={intentId}>Votre projet (facultatif)</label>
+          <label htmlFor={intentId}>
+            Votre projet <span className={styles.optional}>(facultatif)</span>
+          </label>
           <input
             id={intentId}
             type="text"
@@ -147,13 +150,20 @@ export function PersonalizedBlock({
             value={intent}
             onChange={(e) => setIntent(e.target.value)}
           />
-          <button type="submit" disabled={status === 'loading'}>
+          <button
+            type="submit"
+            className="sd-btn sd-btn--accent"
+            disabled={status === 'loading'}
+          >
+            <IconSparkles
+              className={status === 'loading' ? 'sd-spin' : undefined}
+            />
             {status === 'loading'
               ? 'Personnalisation…'
-              : '✨ Personnaliser avec l’IA'}
+              : 'Personnaliser avec l’IA'}
           </button>
           {status === 'error' && (
-            <p role="alert">
+            <p role="alert" className={styles.alert}>
               IA indisponible : contenu adapté automatiquement.
             </p>
           )}
@@ -182,9 +192,11 @@ export function ReviewsBlock({
       <ol className={styles.reviews}>
         {ranked.slice(0, 4).map(({ review, reasons }) => (
           <li key={review.id}>
-            <p>
-              <strong>{review.title}</strong> — {review.rating}/5 ·{' '}
-              {LEVEL_LABELS[review.authorLevel]}
+            <p className={styles.reviewHead}>
+              <strong>{review.title}</strong>
+              <span>
+                {review.rating}/5 · {LEVEL_LABELS[review.authorLevel]}
+              </span>
             </p>
             <p>{review.body}</p>
             {reasons.length > 0 && (

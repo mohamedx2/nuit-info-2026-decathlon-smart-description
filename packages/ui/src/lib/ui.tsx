@@ -1,5 +1,7 @@
 import { useId, useState, type ReactNode } from 'react';
+import { IconChevronDown, IconStar } from './icons';
 import styles from './ui.module.css';
+import './tokens.css';
 
 export interface SectionProps {
   id: string;
@@ -18,6 +20,7 @@ export function Section({
 }: SectionProps) {
   return (
     <section
+      id={id}
       aria-labelledby={`${id}-title`}
       className={styles.section}
       data-priority={priority}
@@ -32,10 +35,15 @@ export function Rating({ average, count }: { average: number; count: number }) {
   const rounded = Math.round(average);
   return (
     <p className={styles.rating}>
-      <span aria-hidden="true">
-        {'★'.repeat(rounded)}
-        {'☆'.repeat(5 - rounded)}
-      </span>{' '}
+      <span className={styles.stars} aria-hidden="true">
+        {[1, 2, 3, 4, 5].map((i) => (
+          <IconStar
+            key={i}
+            size={18}
+            fill={i <= rounded ? 'currentColor' : 'none'}
+          />
+        ))}
+      </span>
       <span>
         {average.toFixed(1)}/5 — {count.toLocaleString('fr-FR')} avis
       </span>
@@ -81,7 +89,8 @@ export function Disclosure({
           aria-controls={panelId}
           onClick={() => setOpen((o) => !o)}
         >
-          <span aria-hidden="true">{open ? '−' : '+'}</span> {title}
+          <span>{title}</span>
+          <IconChevronDown className={styles.chevron} />
         </button>
       </h3>
       <div id={panelId} hidden={!open}>

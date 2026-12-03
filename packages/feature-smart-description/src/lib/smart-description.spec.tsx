@@ -79,7 +79,7 @@ describe('Personalisation', () => {
     render(<SmartDescription product={bike} aiEndpoint="/api/ai/adapt" />);
     fireEvent.click(screen.getByRole('button', { name: /Personnaliser avec/ }));
     expect(await screen.findByText('Titre IA')).toBeTruthy();
-    expect(screen.getByText('✨ Rédigé par IA')).toBeTruthy();
+    expect(screen.getByText('Rédigé par IA')).toBeTruthy();
     vi.unstubAllGlobals();
   });
 });

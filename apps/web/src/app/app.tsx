@@ -15,7 +15,13 @@ export function App() {
         Aller au contenu
       </a>
       <header className="app-bar">
-        <nav aria-label="Choix du produit">
+        <p className="app-brand">
+          <span className="app-logo" aria-hidden="true">
+            SD
+          </span>
+          Smart Description
+        </p>
+        <nav aria-label="Choix du produit" className="app-picker">
           <label htmlFor="product-picker">Produit : </label>
           <select
             id="product-picker"
