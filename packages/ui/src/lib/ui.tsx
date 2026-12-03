@@ -44,3 +44,33 @@ export function SpecList({
     </dl>
   );
 }
+
+export function TagList({ items, label }: { items: string[]; label: string }) {
+  if (items.length === 0) return null;
+  return (
+    <ul className={styles.tags} aria-label={label}>
+      {items.map((item, i) => (
+        <li key={`${item}-${i}`} className={styles.tag}>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function NoticeBox({
+  tone = 'info',
+  title,
+  children,
+}: {
+  tone?: 'info' | 'warning' | 'eco';
+  title?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={styles.notice} data-tone={tone}>
+      {title && <p className={styles.noticeTitle}>{title}</p>}
+      <div className={styles.noticeBody}>{children}</div>
+    </div>
+  );
+}
