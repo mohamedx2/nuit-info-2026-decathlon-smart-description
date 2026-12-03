@@ -1,60 +1,78 @@
-/* App shell. Design tokens (--sd-*) come from @smart/ui. */
-:root {
-  font-family: var(--sd-font-body);
-  font-size: 100%;
-  color: var(--sd-text);
-  background: var(--sd-bg);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
+/* App shell. Design tokens (--sd-*) and themes come from @smart/ui. */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
+html {
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 body {
   margin: 0;
-  min-height: 100vh;
-  background: var(--sd-bg);
+  font-family: var(--sd-font-body);
+  line-height: 1.55;
+  background: #070b16;
 }
 img {
   max-width: 100%;
   height: auto;
 }
 a {
-  color: var(--sd-accent-strong);
+  color: var(--sd-accent);
   text-underline-offset: 0.2em;
 }
 
+.app {
+  min-height: 100vh;
+  color: var(--sd-text);
+  font-family: var(--sd-font-body);
+  background:
+    radial-gradient(
+      70rem 40rem at 85% -10%,
+      var(--sd-bg-glow),
+      transparent 60%
+    ),
+    var(--sd-bg);
+  transition:
+    background-color var(--sd-duration-slow) var(--sd-ease),
+    color var(--sd-duration-slow) var(--sd-ease);
+}
+
 .app-bar {
+  position: relative;
+  z-index: 30;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  padding: 0.75rem clamp(1rem, 3vw, 2rem);
-  background: var(--sd-brand);
-  color: var(--sd-brand-contrast);
+  gap: 0.75rem 1.25rem;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 1rem clamp(1rem, 3vw, 2.5rem);
 }
 .app-brand {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  margin: 0;
-  font-family: var(--sd-font-heading);
-  font-weight: 700;
-  font-size: 1.1rem;
+  margin: 0 auto 0 0;
+  font-family: var(--sd-font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.app-brand-accent {
+  color: var(--sd-accent);
 }
 .app-logo {
   display: inline-grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.6rem;
-  background: var(--sd-brand-contrast);
-  color: var(--sd-brand);
-  font-size: 0.9rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.7rem;
+  background: var(--sd-accent);
+  color: var(--sd-accent-contrast);
+  font-size: 1.2rem;
 }
 .app-picker {
   display: flex;
@@ -62,29 +80,76 @@ a {
   gap: 0.5rem;
   font-weight: 700;
 }
+.app-picker label {
+  color: var(--sd-text-muted);
+}
 .app-picker select {
   min-height: 2.75rem;
-  max-width: min(70vw, 26rem);
-  padding: 0.4rem 0.8rem;
-  border: 2px solid var(--sd-brand-contrast);
+  max-width: min(60vw, 24rem);
+  padding: 0.4rem 2.25rem 0.4rem 1rem;
+  border: 2px solid var(--sd-border);
   border-radius: 999px;
-  background: var(--sd-brand-contrast);
+  background: var(--sd-surface);
   color: var(--sd-text);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  transition: border-color var(--sd-duration) var(--sd-ease);
 }
-.app-bar :focus-visible {
-  outline-color: var(--sd-focus-on-dark);
+.app-picker select:hover {
+  border-color: var(--sd-accent);
 }
-html[data-high-contrast] .app-bar {
-  border-bottom: 2px solid #fff;
+
+.display-menu {
+  position: relative;
 }
-html[data-high-contrast] .app-logo,
-html[data-high-contrast] .app-picker select {
-  background: #000;
-  color: #fff;
-  border: 2px solid #fff;
+.display-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--sd-border);
+  border-radius: var(--sd-radius);
+  background: var(--sd-surface);
+  color: var(--sd-text);
+  box-shadow: var(--sd-shadow-lg);
+}
+.display-panel .sd-a11y-toolbar button[aria-pressed='true'] {
+  background: var(--sd-text);
+  color: var(--sd-bg);
+  border-color: var(--sd-text);
+}
+.display-panel .sd-a11y-toolbar button:hover {
+  background: var(--sd-surface-muted);
+}
+
+@media (max-width: 40rem) {
+  .app-picker {
+    order: 3;
+    width: 100%;
+  }
+  .app-picker label {
+    white-space: nowrap;
+  }
+  .app-picker select {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+  }
+  /* Icon-only on phones; the label stays in the accessibility tree. */
+  .display-menu .sd-btn {
+    padding-inline: 0.7rem;
+  }
+  .display-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }
 
 .skip-link {
@@ -94,7 +159,7 @@ html[data-high-contrast] .app-picker select {
 .skip-link:focus {
   left: 1rem;
   top: 1rem;
-  z-index: 10;
+  z-index: 50;
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
   background: var(--sd-surface);

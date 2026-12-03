@@ -27,6 +27,7 @@ test('clean reading mode hides secondary sections', async ({ page }) => {
   await expect(
     page.getByRole('region', { name: 'Seconde vie & réparabilité' }),
   ).toBeVisible();
+  await page.getByRole('button', { name: 'Affichage' }).click();
   await page.getByRole('button', { name: 'Lecture épurée' }).click();
   await expect(
     page.getByRole('region', { name: 'Seconde vie & réparabilité' }),

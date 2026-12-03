@@ -29,9 +29,6 @@
     background-color 200ms ease,
     color 200ms ease;
 }
-.sd-a11y-toolbar button:hover {
-  background: rgb(255 255 255 / 0.15);
-}
 .sd-a11y-toolbar button[aria-pressed='true'] {
   background: #fff;
   color: #101010;
@@ -79,24 +76,5 @@ html[data-readable-font] body {
   * {
     animation: none !important;
     transition: none !important;
-  }
-}
-
-html[data-readable-font] {
-  --sd-font-heading: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
-  --sd-font-body: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
-}
-
-/* Small screens: keep the toolbar to one swipeable row instead of three wrapped rows. */
-@media (max-width: 40rem) {
-  .sd-a11y-toolbar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    width: 100%;
-    padding-block: 0.25rem;
-    scrollbar-width: thin;
-  }
-  .sd-a11y-toolbar > * {
-    flex: none;
   }
 }
